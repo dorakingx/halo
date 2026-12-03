@@ -1,0 +1,1056 @@
+{
+  "schema": 1,
+  "code": "precisionpatch",
+  "title": {
+    "en": "PrecisionPatch: post-training an LLM to propose verified floating-point accuracy fixes",
+    "ja": "PrecisionPatch：検証可能な浮動小数点精度改善を提案するLLMの事後学習"
+  },
+  "goal": {
+    "en": "Halo Competition (planned track ft-hf): post-train a small dense LLM with Halo to propose accuracy improvements of numerical expressions, and compare Base, SFT, rule search and Herbie under one verifier and budget. This round: experiment design and baseline only.",
+    "ja": "Halo Competition（予定部門 ft-hf）：小型 dense LLM を Halo で事後学習し、数値式の精度改善候補を提案させる。Base・SFT・規則探索・Herbie を同一の検証器と予算で比較する。今回は実験設計とベースラインのみ。"
+  },
+  "updated": "2026-12-03T17:01:05+09:00",
+  "status": "awaiting_review",
+  "headline": {
+    "en": "Submission package is ready and private: adapter, dataset, writeup Space, manifest and a one-commit branch. The manifest's eval command, rerun from a clean export of that branch on 1x H200, gives 0.130 for the adapter and 0.000 for the base model, as reported. Decide PP-PUB-01 (what to make public).",
+    "ja": "提出物を非公開で準備済み：アダプタ・データ・writeup の Space・マニフェスト・1コミットのブランチ。マニフェストの評価コマンドを、そのブランチのクリーンな書き出しから 1x H200 で再実行し、アダプタ 0.130、Base 0.000 と報告どおり再現。PP-PUB-01（何を公開するか）をご判断ください。"
+  },
+  "question": {
+    "en": "Under the same input domains, protected output grammar, independent verifier and candidate budget, does SFT on verified numerical rewrites raise the rate of effective accuracy improvements on expression groups held out from the additional training?",
+    "ja": "同じ入力領域・保護された出力文法・独立検証器・候補予算の下で、検証済みの数値改善例によるSFTは、追加学習から除外した式グループに対する有効な精度改善の率を上げるか。"
+  },
+  "diagnostic": {
+    "en": "Paired per-task difference in effective-improvement rate (certified, audit mean −max(0.1 bit,10%), p95 not worse, no new non-finite outputs) between SFT and Base at k=8, group bootstrap CI.",
+    "ja": "k=8 における SFT と Base の有効改善率の課題対応差（認証済み・監査平均が max(0.1bit,10%) 以上低下・p95非悪化・新規非有限値なし）、グループ単位ブートストラップ区間。"
+  },
+  "novelty": {
+    "en": "Unassessed beyond the closest work read (arXiv 2604.04854v4: LLMs prompted, not trained, vs Herbie). Rediscovering known stabilisations is not claimed as novel.",
+    "ja": "最も近い既往（arXiv 2604.04854v4：学習なしのLLMとHerbieの比較）以外は未評価。既知の安定化の再発見は新規性としない。"
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "role": "main",
+      "text": {
+        "en": "SFT + common environment > Base + common environment on held-out groups.",
+        "ja": "除外グループで SFT＋共通環境 > Base＋共通環境。"
+      }
+    },
+    {
+      "id": "Hc1",
+      "role": "competitor",
+      "text": {
+        "en": "The protected grammar alone explains any gain.",
+        "ja": "改善は保護文法だけで説明できる。"
+      }
+    },
+    {
+      "id": "Hc2",
+      "role": "competitor",
+      "text": {
+        "en": "A simple rule search over the same rewrite space is enough.",
+        "ja": "同じ書換空間の単純な規則探索で十分。"
+      }
+    },
+    {
+      "id": "Hc3",
+      "role": "competitor",
+      "text": {
+        "en": "Herbie is better in both quality and total cost.",
+        "ja": "Herbie が品質と総費用の両方で優れる。"
+      }
+    },
+    {
+      "id": "Hc4",
+      "role": "competitor",
+      "text": {
+        "en": "Gains are memorised templates or verifier bias.",
+        "ja": "改善はテンプレート暗記か検証器の偏りによる。"
+      }
+    }
+  ],
+  "current_phase": "paper",
+  "phases": [
+    {
+      "id": "literature",
+      "name": {
+        "en": "Literature and research gap",
+        "ja": "文献調査と研究ギャップ"
+      },
+      "status": "approved",
+      "gate_date": "2026-12-02",
+      "summary": {
+        "en": "Project adopted before this phase (not redone).",
+        "ja": "このフェーズ以前に採用済み（再実施なし）。"
+      }
+    },
+    {
+      "id": "design",
+      "name": {
+        "en": "Experiment design and baseline",
+        "ja": "実験設計とベースライン"
+      },
+      "status": "approved",
+      "gate_date": "2026-12-02",
+      "summary": {
+        "en": "PP-DESIGN-01 = A: protocol locked (configs/protocol_lock.json).",
+        "ja": "PP-DESIGN-01 = A：プロトコル確定（configs/protocol_lock.json）。"
+      }
+    },
+    {
+      "id": "pilot",
+      "name": {
+        "en": "Implementation and pilot results",
+        "ja": "実装と初期結果"
+      },
+      "status": "approved",
+      "gate_date": "2026-12-03",
+      "summary": {
+        "en": "PP-MAIN-01 = A.",
+        "ja": "PP-MAIN-01 = A。"
+      }
+    },
+    {
+      "id": "main",
+      "name": {
+        "en": "Main experiments and analysis",
+        "ja": "本実験と解析"
+      },
+      "status": "approved",
+      "gate_date": "2026-12-03",
+      "summary": {
+        "en": "PP-SUB-01 = A.",
+        "ja": "PP-SUB-01 = A。"
+      }
+    },
+    {
+      "id": "paper",
+      "name": {
+        "en": "Submission package (no paper in this project)",
+        "ja": "提出準備（本案件では論文なし）"
+      },
+      "status": "awaiting_review",
+      "gate_date": "",
+      "summary": {
+        "en": "Submission package ready in private; publication awaits PP-PUB-01.",
+        "ja": "提出物は非公開で準備済み。公開は PP-PUB-01 待ち。"
+      }
+    }
+  ],
+  "this_round": {
+    "title": {
+      "en": "Submission package (private)",
+      "ja": "提出物の準備（非公開）"
+    },
+    "date": "2026-12-03",
+    "done": [
+      {
+        "en": "Hugging Face, all private: model doraking/precisionpatch-qwen3-4b-lora (SFT training seed 0, card with per-seed rates), dataset doraking/precisionpatch-data (teacher_v1, pool v1, few-shot file, card), static Space doraking/precisionpatch with the writeup and the main figure.",
+        "ja": "Hugging Face（すべて非公開）：モデル doraking/precisionpatch-qwen3-4b-lora（SFT 学習 seed 0、seed 別の率を載せたカード）、データ doraking/precisionpatch-data（teacher_v1・プール v1・few-shot ファイル・カード）、writeup と主図を載せた静的 Space doraking/precisionpatch。"
+      },
+      {
+        "en": "competition/submission.yaml filled (keys and types checked against the template; final_review false, writeup and X post left empty until published) and competition/SUBMISSION.md in step with it.",
+        "ja": "competition/submission.yaml を記入（キーと型をテンプレートと照合。final_review は false、writeup と X 投稿は公開まで空欄）。competition/SUBMISSION.md も同じ内容に。"
+      },
+      {
+        "en": "Headline in the manifest: the released adapter (training seed 0, the recipe seed fixed at design time) scores 0.130; points list every training seed (0.130, 0.105, 0.105), the pre-registered 3-seed mean 0.113 with its interval, k=1, and the comparisons where SFT loses (rule search 0.167).",
+        "ja": "マニフェストの見出し：公開するアダプタ（学習 seed 0、設計時に固定したレシピの seed）は 0.130。points には全学習 seed（0.130・0.105・0.105）、事前登録の3 seed 平均 0.113 と区間、k=1、SFT が負ける比較（規則探索 0.167）も載せた。"
+      },
+      {
+        "en": "eval_model.py now also takes the adapter repo as --model (it loads the base model and revision the adapter records), so one command scores the base model and ours.",
+        "ja": "eval_model.py はアダプタのリポジトリも --model に受け付ける（アダプタが記録する Base とリビジョンを読み込む）。1つのコマンドで Base と本モデルを採点できる。"
+      },
+      {
+        "en": "Branch precisionpatch: one commit on top of competition@cd5d8f79 holding exactly the final tree (no local paths, no file over 10 MB, no links), pushed to the private copy only.",
+        "ja": "ブランチ precisionpatch：competition@cd5d8f79 の上に最終ツリーだけを載せた1コミット（ローカルパスなし・10 MB 超のファイルなし・リンクなし）。非公開コピーにのみ push。"
+      },
+      {
+        "en": "Reproduction (run sub-repro-001): the manifest's eval command from a clean export of that branch in the public Halo image, 1x H200: adapter 0.130 in 5.9 min, base 0.000 in 1.3 min (sampling seed 0).",
+        "ja": "再現（run sub-repro-001）：そのブランチのクリーンな書き出しから、公開 Halo イメージ・1x H200 でマニフェストの評価コマンドを実行：アダプタ 0.130（5.9 分）、Base 0.000（1.3 分）、sampling seed 0。"
+      }
+    ],
+    "not_done": [
+      {
+        "en": "Nothing is public: no visibility change, no push to the public fork dorakingx/halo, no X post. final_review stays false.",
+        "ja": "何も公開していない：公開設定の変更、公開 fork dorakingx/halo への push、X 投稿はいずれも未実施。final_review は false のまま。"
+      },
+      {
+        "en": "Trajectories (agent session logs) not prepared: they would publish conversation content and need your decision (PP-TRAJ-01).",
+        "ja": "トラジェクトリ（エージェントのセッションログ）は未準備：会話内容の公開になるため、ご判断が必要（PP-TRAJ-01）。"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "PP-DESIGN-01",
+      "status": "decided",
+      "title": {
+        "en": "Lock protocol v0.2 and start the learning pilot within a capped budget",
+        "ja": "プロトコル v0.2 の確定と、上限付き学習パイロットの開始"
+      },
+      "context": {
+        "en": "The evaluator and baselines work, but with ≤2 variables only 27 held-out groups have fixable headroom after the review fixes, below the 40 the plan asked for; ≤3 variables gives exactly 40. Base 4B could not be measured because no GPU is available: HF credits have not arrived, Modal needs a card on file, Brev opens Thursday. The cutoff is Dec 11 07:59 JST, so the pilot must start within about a day to leave time for the main run and the public submission.",
+        "ja": "評価器とベースラインは動作するが、レビュー修正後、変数2までだと改善余地のある除外グループは27で計画の40に届かず、変数3までで40になる。GPU がないため Base 4B は未計測（HF クレジット未着、Modal はカード登録が必要、Brev は木曜開始）。締切は 12/11 07:59 JST で、本実験と公開提出の時間を残すにはパイロットを約1日以内に始める必要がある。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Lock protocol v0 (verifier 0.4) with pool v1 (≤3 vars, ≥1 bit fixable headroom, exact group split → test 40 groups / 54 tasks, dev 10, design-phase tasks pinned to train). Pilot: build train teacher data on this Mac (rule search + in-contract Herbie + verified 'keep'; ≤2 CPU-hours), one Halo LoRA SFT of Qwen3-4B-Instruct-2507 (seed 0) on 1×H100 via Modal credits, then dev Base vs SFT at k=1/8, 3 sampling seeds. Cap: 2 GPU-hours, $10 of credits, no paid spend beyond credits.",
+            "ja": "pool v1（変数3まで・除去可能な改善余地1ビット以上・件数固定のグループ分割 → test 40グループ/54課題・dev 10、設計段階の課題は train に固定）で検証器 0.4 のプロトコルを確定。パイロット：このMacで train の教師データ作成（規則探索＋契約内Herbie＋検証済み『変更なし』、CPU 2時間以内）、Modal クレジットで 1×H100 上の Halo LoRA SFT（Qwen3-4B-Instruct-2507、seed 0）を1回、dev で Base 対 SFT を k=1/8・sampling 3 seed で比較。上限：GPU 2時間・クレジット $10、クレジット超の支払いなし。"
+          },
+          "tradeoff": {
+            "en": "Enough held-out groups for a group bootstrap; needs your card on file at Modal (charged only beyond credits) and the claim form. 3-variable tasks widen the scope slightly beyond '1–2 in principle'.",
+            "ja": "グループ単位ブートストラップに足る除外グループ数。Modal へのカード登録（クレジット超過分のみ課金）と申請フォームが必要。変数3の課題で『原則1〜2個』をやや広げる。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Same pilot, but keep ≤2 variables (same split rule: test 27 groups, dev 7).",
+            "ja": "同じパイロットで変数2までを維持（同じ分割規則で test 27グループ・dev 7）。"
+          },
+          "tradeoff": {
+            "en": "Stays inside the original scope; 27 groups give a wide CI for a 10-point difference.",
+            "ja": "当初範囲どおりだが、27グループでは10ポイント差の区間が広い。"
+          }
+        },
+        {
+          "label": "C",
+          "text": {
+            "en": "Lock as in A, but run GPU work only once HF credits arrive (no card); build teacher data meanwhile.",
+            "ja": "A と同じ確定とし、GPU 作業は HF クレジット着金後のみ（カード不要）。その間は教師データを作成。"
+          },
+          "tradeoff": {
+            "en": "No card needed; arrival time unknown and HF Jobs may also require a Pro plan, so the pilot may slip past Dec 4.",
+            "ja": "カード不要だが着金時期が不明で、HF Jobs は Pro プランが必要な可能性もあり、パイロットが 12/4 以降にずれ込む恐れ。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "A gives a test set large enough to read the primary contrast and keeps the GPU spend small and capped. The rule-search baseline already improves 6 of 12 train/dev tasks, so the pilot must show whether SFT adds anything over it before more compute is spent.",
+        "ja": "A は主比較を読むのに足る test 規模を確保し、GPU 支出を小さく上限付きに保つ。規則探索がすでに12課題中6件を改善しており、追加の計算をかける前に SFT がそれを上回るかをパイロットで確かめる必要がある。"
+      },
+      "changes_answer": {
+        "en": "Choose C if you prefer not to put a card on Modal and HF credits arrive by Dec 3; choose B if you want to keep the 1–2 variable scope strictly. Stop rules in the pilot: GPU 2 h or $10 reached; a single job over 45 min; contamination check fails; SFT parse-valid rate on dev below 50 %.",
+        "ja": "Modal へのカード登録を避けたく、HF クレジットが 12/3 までに届くなら C。変数1〜2の範囲を厳守したいなら B。パイロットの停止条件：GPU 2時間または $10 到達、単一ジョブ45分超、混入検査の不合格、dev での SFT 構文有効率50%未満。"
+      },
+      "reply_template": {
+        "en": "sim-lab precisionpatch: PP-DESIGN-01 — go with {label}",
+        "ja": "sim-lab precisionpatch: PP-DESIGN-01 は {label} で進めて"
+      },
+      "decision": "A で進めて",
+      "decided": "2026-12-02"
+    },
+    {
+      "id": "PP-GPU-01",
+      "status": "decided",
+      "title": {
+        "en": "Get GPU access for the approved pilot",
+        "ja": "承認済みパイロットの GPU を用意する"
+      },
+      "context": {
+        "en": "Everything for the pilot is ready and the Modal account exists, but without a card Modal caps usage at $1 (about 15 H100-minutes), and the $200 competition credit form asks you to confirm you added a payment method. I cannot enter card details. Credits must be claimed by about Dec 5 06:16 JST.",
+        "ja": "パイロットの準備は完了し、足りないのは GPU アカウントだけです。Modal の新規登録には利用規約への同意が必要で（自動化では拒否）、クレジット利用でもカード登録が必須です。カード情報は私が入力できません。クレジット申請の期限は 12/5 06:16 JST 頃です。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "You: add a card at modal.com → Settings → Usage & billing (workspace dorakingx). Then I submit the credit-claim form and launch the pilot (≤2 GPU-h, ≤$10 of credits).",
+            "ja": "ご本人：modal.com の Settings → Usage & billing（ワークスペース dorakingx）でカードを登録。その後、私が申請フォームを提出してパイロットを起動（GPU 2時間・クレジット $10 以内）。"
+          },
+          "tradeoff": {
+            "en": "Fastest; card on file (charged only beyond credits).",
+            "ja": "最速。カード登録が必要（課金はクレジット超過分のみ）。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Wait for HF credits / Brev (no card).",
+            "ja": "HF クレジットか Brev を待つ（カード不要）。"
+          },
+          "tradeoff": {
+            "en": "Timing unknown; HF Jobs may need a Pro plan.",
+            "ja": "時期不明。HF Jobs は Pro プランが必要な可能性。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "high",
+      "rationale": {
+        "en": "The cutoff leaves little slack; the pilot result decides whether the main run is worth it.",
+        "ja": "締切まで余裕が少なく、パイロットの結果で本実験の価値が決まるため。"
+      },
+      "changes_answer": {
+        "en": "Choose B if HF credits arrive today.",
+        "ja": "HF クレジットが今日届くなら B。"
+      },
+      "reply_template": {
+        "en": "sim-lab precisionpatch: PP-GPU-01 — {label} (done)",
+        "ja": "sim-lab precisionpatch: PP-GPU-01 は {label}（完了）"
+      },
+      "decision": "Brev（明日開始の見込み）を待ちます",
+      "decided": "2026-12-02"
+    },
+    {
+      "id": "PP-MAIN-01",
+      "status": "decided",
+      "title": {
+        "en": "Main experiment: run the locked protocol on test now, or improve the teacher first",
+        "ja": "本実験：確定プロトコルで test を今すぐ実行するか、教師データ改善を先にするか"
+      },
+      "context": {
+        "en": "The pilot is cheap ($1.33) and shows SFT > Base on dev, but SFT only matches the rule search. The locked test split has 54 tasks in 40 groups. Running it answers H1 (SFT vs Base) and the rule-search comparison honestly; improving the teacher first (train/dev only) might let SFT go beyond the rules, but dev has only 10 tasks to judge that. Cutoff: Dec 11 07:59 JST; the submission also needs public model/dataset, writeup and an X post.",
+        "ja": "パイロットは安価（$1.33）で、dev では SFT > Base だが、SFT は規則探索と同等にとどまる。確定済みの test は54課題・40グループ。今すぐ実行すれば H1（SFT 対 Base）と規則探索との比較に正直な答えが出る。先に教師データを改善（train/dev のみ）すれば SFT が規則を超える可能性はあるが、判断材料の dev は10課題しかない。締切は 12/11 07:59 JST で、提出にはモデル・データの公開、writeup、X 投稿も必要。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Run the locked main now: 3 SFT seeds (0,1,2) on teacher_v1; on test, Base / few-shot Base / SFT at k=1 and k=8 with 3 sampling seeds, plus rule search and Herbie; pre-registered analysis incl. SFT vs rule search as a secondary contrast. Budget ≤ 2 H200-hours (≈ $10 of credits).",
+            "ja": "確定どおり本実験を今すぐ実行：teacher_v1 で SFT 3 seed（0,1,2）、test で Base・few-shot Base・SFT を k=1/8・sampling 3 seed、規則探索と Herbie も。規則探索との比較を副次対比として事前登録。予算は H200 2時間以内（クレジット約 $10）。"
+          },
+          "tradeoff": {
+            "en": "Fast and decisive; the likely outcome (SFT > Base, ≈ rules) is an honest but modest result.",
+            "ja": "速く決着がつく。予想される結果（SFT > Base、規則と同等）は正直だが控えめ。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "First one teacher iteration on train/dev (amendment before any test result): add Herbie-derived and multi-step certified rewrites and more generated families; re-run the dev pilot (≤ 1 H200-hour), then decide on the main run.",
+            "ja": "先に train/dev で教師データを1回改善（test の結果が出る前の変更として記録）：Herbie 由来・多段の認証済み書換と合成族を追加し、dev パイロットを再実行（H200 1時間以内）、その後本実験を判断。"
+          },
+          "tradeoff": {
+            "en": "Might move SFT beyond the rules; costs about a day and the 10-task dev may not show it.",
+            "ja": "SFT が規則を超える可能性。約1日かかり、10課題の dev では差が見えない恐れ。"
+          }
+        },
+        {
+          "label": "C",
+          "text": {
+            "en": "Narrow the claim: report the pilot as an exploratory/negative result and spend the remaining time on the submission package only.",
+            "ja": "主張を絞る：パイロットを探索的・否定的結果として報告し、残り時間は提出物の準備だけに使う。"
+          },
+          "tradeoff": {
+            "en": "Safest for the deadline; no test-set evidence at all.",
+            "ja": "締切には最も安全。test の証拠は一切なし。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "The locked test costs about $10 and a few hours and gives the honest primary answer; a teacher iteration can still follow as a separately labelled exploratory run.",
+        "ja": "確定済みの test は約 $10・数時間で主要な答えが正直に出る。教師データの改善は、その後に探索的な別 run として行える。"
+      },
+      "changes_answer": {
+        "en": "Choose B if you would rather aim for an SFT-beats-rules result than secure the primary answer first; C if the remaining days must go to the writeup and publication.",
+        "ja": "まず主要な答えを確保するより『SFT が規則を超える』結果を狙いたいなら B。残りの日数を writeup と公開に充てる必要があるなら C。"
+      },
+      "decision": "A：今すぐ実行",
+      "decided": "2026-12-03"
+    },
+    {
+      "id": "PP-SUB-01",
+      "status": "decided",
+      "title": {
+        "en": "Submission package: what to publish, and whether to try one exploratory improvement first",
+        "ja": "提出物：何を公開するか、先に探索的な改善を1回試すか"
+      },
+      "context": {
+        "en": "The ft-hf track needs, before Dec 11 07:59 JST: the final code on a branch of the public fork, the model and dataset public on Hugging Face (cards naming the White Circle Halo Competition), a writeup on an HF Space or Lovable, and an X post linking it. Publishing and posting are your decisions. The honest headline is 'SFT > Base, ≈ rule search'.",
+        "ja": "ft-hf 部門は 12/11 07:59 JST までに次が必要：公開 fork のブランチ上の最終コード、Hugging Face でのモデルとデータの公開（カードに White Circle Halo Competition と明記）、HF Space か Lovable 上の writeup、それを紹介する X 投稿。公開と投稿はご本人の判断。正直な見出しは『SFT > Base、規則探索とは同等』。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Prepare everything privately now (model card + adapter of SFT seed 0, dataset card + teacher_v1 + pool + eval data, writeup as an HF Space, manifest, SUBMISSION.md, clean squashed branch for the public fork), then ask you to approve each publication.",
+            "ja": "今すぐすべてを非公開で準備（SFT seed 0 のモデルカードとアダプタ、データカードと teacher_v1・プール・評価データ、HF Space の writeup、マニフェスト、SUBMISSION.md、公開 fork 用の1コミットのブランチ）し、公開は項目ごとにご承認をいただく。"
+          },
+          "tradeoff": {
+            "en": "Safest for the deadline; the result stays modest.",
+            "ja": "締切に最も安全。結果は控えめなまま。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "A, plus in parallel one exploratory teacher iteration (teacher_v2 with Herbie-derived and multi-step rewrites; dev-only selection; ≤ 1 H200-hour). Any test number from v2 is labelled exploratory, never replaces the pre-registered result.",
+            "ja": "A に加えて、並行して探索的な教師データ改善を1回（Herbie 由来・多段の書換を含む teacher_v2、選択は dev のみ、H200 1時間以内）。v2 の test の数字は探索的と明記し、事前登録の結果は置き換えない。"
+          },
+          "tradeoff": {
+            "en": "Might give a stronger story; costs about a day of work and must be labelled exploratory.",
+            "ja": "より強い結果になる可能性。約1日の作業が増え、探索的と明記が必要。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "The pre-registered answer is in; the remaining days are best spent on a clean, reproducible submission. B is worth it only if you want to compete on the objective score.",
+        "ja": "事前登録の答えは出た。残りの日数は、きれいで再現可能な提出物に使うのが最善。客観スコアで競いたい場合にだけ B の価値がある。"
+      },
+      "changes_answer": {
+        "en": "Choose B if you prefer to try for an SFT-beats-rules result and accept the extra work.",
+        "ja": "SFT が規則を超える結果を狙い、追加作業を受け入れるなら B。"
+      },
+      "decision": "A：提出準備",
+      "decided": "2026-12-03"
+    },
+    {
+      "id": "PP-PUB-01",
+      "status": "open",
+      "title": {
+        "en": "Publish the submission",
+        "ja": "提出物の公開"
+      },
+      "context": {
+        "en": "Cutoff: Dec 11 07:59 JST. Judged is the last commit on the branch SUBMISSION.md names (precisionpatch) in the public fork dorakingx/halo. Before the cutoff the model, the dataset and the writeup must be public and you post on X with a link to the writeup. Everything is ready in private; making repositories public and pushing to the public fork cannot really be taken back (copies may be cached).",
+        "ja": "締切：12/11 07:59 JST。審査対象は公開 fork dorakingx/halo の、SUBMISSION.md が指定するブランチ（precisionpatch）の最後のコミット。締切までにモデル・データ・writeup を公開し、writeup へのリンク付きで X に投稿する必要がある。すべて非公開で準備済み。リポジトリの公開と公開 fork への push は実質的に取り消せない（複製が残りうる）。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Publish now: make doraking/precisionpatch-qwen3-4b-lora, doraking/precisionpatch-data and the Space doraking/precisionpatch public, push branch precisionpatch to dorakingx/halo. Then you post on X; with its URL I fill writeup and finetune.post, set final_review: true and push that last commit.",
+            "ja": "今すぐ公開：doraking/precisionpatch-qwen3-4b-lora、doraking/precisionpatch-data、Space doraking/precisionpatch を公開し、ブランチ precisionpatch を dorakingx/halo に push。その後あなたが X に投稿し、その URL で writeup と finetune.post を埋め、final_review: true にして最後のコミットを push。"
+          },
+          "tradeoff": {
+            "en": "Done days before the cutoff; later fixes are still possible by pushing again.",
+            "ja": "締切の数日前に完了。後から修正を push することもできる。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Review first: you read the writeup Space, the model and dataset cards and the manifest (all private, links in the chat), then reply with A or with changes.",
+            "ja": "先に確認：writeup の Space、モデルとデータのカード、マニフェスト（いずれも非公開、リンクはチャット）を読んでから、A か修正点を返信。"
+          },
+          "tradeoff": {
+            "en": "Safer wording; costs a round trip.",
+            "ja": "文面をより確かにできる。やり取りが1往復増える。"
+          }
+        }
+      ],
+      "recommendation": "B",
+      "confidence": "medium",
+      "rationale": {
+        "en": "Everything published goes out under your name; a read-through of four short pages is cheap and the cutoff is a week away.",
+        "ja": "公開物はすべてあなたの名前で出る。短い4ページの確認は安く、締切まで1週間ある。"
+      },
+      "changes_answer": {
+        "en": "Choose A if you have already read the drafts and are happy with them.",
+        "ja": "下書きを読んで問題がなければ A。"
+      },
+      "decision": "",
+      "decided": ""
+    },
+    {
+      "id": "PP-TRAJ-01",
+      "status": "open",
+      "title": {
+        "en": "Submit agent trajectories?",
+        "ja": "エージェントのトラジェクトリを提出するか"
+      },
+      "context": {
+        "en": "Some tracks judge how coding agents were used and need the session logs; without them the submission is still judged in ft-hf. The logs contain the whole conversation, local paths and account names, so they need a secret scan and redaction, and they become public.",
+        "ja": "一部の部門はコーディングエージェントの使い方を審査し、セッションログを必要とする。なくても ft-hf では審査される。ログには会話全体・ローカルパス・アカウント名が含まれるため、秘密情報の走査と伏せ字が必要で、公開される。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "No trajectories (trajectories: []).",
+            "ja": "提出しない（trajectories: []）。"
+          },
+          "tradeoff": {
+            "en": "Nothing personal published; not entered in agent-use judging.",
+            "ja": "個人的な内容は公開されない。エージェント利用の審査には入らない。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "I prepare a redacted archive of this project's sessions privately for you to read; it is published only on your later word.",
+            "ja": "この案件のセッションを伏せ字にしたアーカイブを非公開で用意し、確認していただく。公開は後のご指示があってから。"
+          },
+          "tradeoff": {
+            "en": "Enters agent-use judging; you must read what would be published.",
+            "ja": "エージェント利用の審査に入る。公開される内容を読んでいただく必要がある。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "low",
+      "rationale": {
+        "en": "The logs carry much personal and account detail for a small extra chance.",
+        "ja": "わずかな追加の機会に対して、ログには個人・アカウントの情報が多く含まれる。"
+      },
+      "changes_answer": {
+        "en": "Choose B if the agent-use judging matters to you.",
+        "ja": "エージェント利用の審査を重視するなら B。"
+      },
+      "decision": "",
+      "decided": ""
+    }
+  ],
+  "next": {
+    "proposal": {
+      "en": "Read the private drafts, then decide PP-PUB-01 and PP-TRAJ-01.",
+      "ja": "非公開の下書きを読み、PP-PUB-01 と PP-TRAJ-01 をご判断ください。"
+    },
+    "needs_from_you": {
+      "en": "PP-PUB-01 (publish), PP-TRAJ-01 (trajectories); later the X post, which you publish yourself.",
+      "ja": "PP-PUB-01（公開）、PP-TRAJ-01（トラジェクトリ）。その後の X 投稿はご本人が行う。"
+    },
+    "reply": {
+      "en": "sim-lab precisionpatch: PP-PUB-01 — go with A; PP-TRAJ-01 — A",
+      "ja": "sim-lab precisionpatch: PP-PUB-01 は A、PP-TRAJ-01 は A で進めて"
+    }
+  },
+  "checks": [
+    {
+      "name": {
+        "en": "Code runs",
+        "ja": "コードが動く"
+      },
+      "status": "pass",
+      "evidence": {
+        "en": "pytest 77 passed; runs pilot-rules-herbie-001..004 and llm-plumbing-000 exited 0",
+        "ja": "pytest 77件合格。pilot-rules-herbie-001〜004・llm-plumbing-000 が正常終了"
+      }
+    },
+    {
+      "name": {
+        "en": "Implements the rounding conventions",
+        "ja": "丸め規約どおりに実装"
+      },
+      "status": "pass",
+      "evidence": {
+        "en": "RN-even incl. subnormals/overflow vs CPython; CR transcendentals within 1 ulp of libm; 0.1 input vs decimal 0.1; arb and mpmath.iv references identical on 15,488 inputs",
+        "ja": "非正規数・overflow を含む RN-even を CPython と照合、正しく丸めた超越関数が libm と1ulp以内、0.1 入力と十進 0.1 の区別、arb と mpmath.iv の参照値が15,488入力で一致"
+      }
+    },
+    {
+      "name": {
+        "en": "Measures the research question",
+        "ja": "研究の問いを測っている"
+      },
+      "status": "pass",
+      "evidence": {
+        "en": "pilot separates Base/SFT/rules/Herbie on the same cohorts; co-primary diagnostics show where SFT's gain comes from",
+        "ja": "同じ評価入力で Base・SFT・規則・Herbie を分離でき、副主指標で SFT の改善の出どころが分かる"
+      }
+    },
+    {
+      "name": {
+        "en": "Supports the hypothesis",
+        "ja": "仮説を支持"
+      },
+      "status": "not_checked",
+      "evidence": {
+        "en": "before any training",
+        "ja": "学習前"
+      }
+    },
+    {
+      "name": {
+        "en": "Independent AI review",
+        "ja": "独立AIレビュー"
+      },
+      "status": "pass",
+      "evidence": {
+        "en": "AI reviewer (separate agent, read-only): 16 findings; all high and low fixed, M3 secondary cohort and an fma-free Herbie platform still open; 77 tests pass after the fixes. Not a human check.",
+        "ja": "AIレビュー（別エージェント・読み取りのみ）：16件。高・低はすべて修正、M3 の副コホートと fma なしの Herbie は未対応。修正後の検査77件合格。人による確認ではない。"
+      }
+    }
+  ],
+  "design": {
+    "locked": "2026-12-02 (commit e0080c50; configs/protocol_lock.json)",
+    "items": [
+      {
+        "label": {
+          "en": "Primary metric",
+          "ja": "主指標"
+        },
+        "value": {
+          "en": "Effective-improvement rate over all eligible test tasks (failures, keeps, rejections count as 0); SFT − Base paired, k=8",
+          "ja": "全適格 test 課題に対する有効改善率（失敗・変更なし・棄却は0）。SFT − Base の対応差、k=8"
+        }
+      },
+      {
+        "label": {
+          "en": "Effective improvement",
+          "ja": "有効改善"
+        },
+        "value": {
+          "en": "certified; audit mean −max(0.1 bit, 10%); audit p95 not worse; no new non-finite outputs",
+          "ja": "認証済み・監査平均 −max(0.1bit,10%)・監査p95 非悪化・新規非有限値なし"
+        }
+      },
+      {
+        "label": {
+          "en": "Error",
+          "ja": "誤差"
+        },
+        "value": "b = log2(1 + ULP distance) vs certified RN-even reference; NaN/inf = 64 bits"
+      },
+      {
+        "label": {
+          "en": "Unit / statistics",
+          "ja": "単位・統計"
+        },
+        "value": {
+          "en": "group; 10,000-resample group bootstrap 95% CI",
+          "ja": "グループ。グループ単位ブートストラップ 1万回 95%区間"
+        }
+      },
+      {
+        "label": {
+          "en": "Selection",
+          "ja": "選択"
+        },
+        "value": {
+          "en": "probe 256 inputs only; audit 4096 disjoint inputs scored once",
+          "ja": "probe 256点のみで選択、互いに素な audit 4096点で1回採点"
+        }
+      },
+      {
+        "label": {
+          "en": "Model",
+          "ja": "モデル"
+        },
+        "value": "Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f (non-thinking), bf16, LoRA via Halo 1.3.0"
+      },
+      {
+        "label": {
+          "en": "Compute budget (pilot, proposed)",
+          "ja": "計算予算（パイロット案）"
+        },
+        "value": {
+          "en": "≤2 GPU-h H100, ≤$10 credits; ≤2 CPU-h local",
+          "ja": "H100 2時間以内・クレジット $10 以内・ローカル CPU 2時間以内"
+        }
+      }
+    ],
+    "params": [
+      {
+        "name": "pool",
+        "range": "v1 proposal: ≤3 vars, 301 tasks, 67 headroom groups; 35 groups pinned to train",
+        "note": {
+          "en": "≤2 vars: 45 headroom groups",
+          "ja": "変数2まで：改善余地グループ45"
+        }
+      },
+      {
+        "name": "split",
+        "range": "test 40 / dev 10 / train 17 headroom groups (exact counts by hash order)",
+        "note": {
+          "en": "no-headroom and design-phase groups → train",
+          "ja": "改善余地なし・設計段階のグループは train"
+        }
+      },
+      {
+        "name": "k",
+        "range": "1, 8",
+        "note": {
+          "en": "greedy first, then T=0.7, top-p 0.95; 3 sampling seeds",
+          "ja": "最初は greedy、残りは T=0.7・top-p 0.95、sampling 3 seed"
+        }
+      }
+    ],
+    "amendments": [
+      {
+        "date": "2026-12-02",
+        "when": "before_results",
+        "text": {
+          "en": "Verifier 0.2 → 0.3 (review fixes) → 0.4 (AC normal form, division rules) on the same pinned train/dev tasks; pool v1 regrouped (commutation, renaming, name stems), fixable headroom, design-phase tasks pinned to train. Test never evaluated.",
+          "ja": "同じ train 固定課題で検証器 0.2 → 0.3（レビュー修正）→ 0.4（AC 正規形・除算規則）。pool v1 を再グループ化（交換律・変数名替え・名前語幹）、除去可能な改善余地、設計段階課題の train 固定。test は未評価。"
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "when": "before_results",
+        "text": {
+          "en": "Verifier 0.1 → 0.2 (3 cancellation rules, sqrt of products, x+x, non-negative squares, box bisection) after pilot-001 on train/dev; the test split was never evaluated.",
+          "ja": "pilot-001（train/dev）の後に検証器 0.1 → 0.2（相殺規則3つ、積の平方根、x+x、非負の平方、区間の二分割）。test は未評価。"
+        }
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "R-main",
+      "title": {
+        "en": "Main result on the held-out test split",
+        "ja": "除外 test での本実験の結果"
+      },
+      "kind": "measured",
+      "figure": "figures/main_test.png",
+      "caption": {
+        "en": "Left: effective-improvement rate (k=8) over 54 test tasks (40 groups); LLM bars average 3 sampling seeds (Base, few-shot) or 3 training x 3 sampling seeds (SFT). Right: paired per-task differences with 95% group-bootstrap intervals (10,000 resamples of the 40 groups).",
+        "ja": "左：test 54課題（40グループ）での有効改善率（k=8）。LLM の棒は sampling 3 seed（Base・few-shot）または学習3×sampling 3（SFT）の平均。右：課題対応差と95%グループ・ブートストラップ区間（40グループを1万回再標本化）。"
+      },
+      "supports": {
+        "en": "H1: SFT on verified rewrites raises the effective-improvement rate over Base on held-out groups (+0.113 [+0.029, +0.218]); certified candidates 0.107 vs 0.000.",
+        "ja": "H1：検証済み書換での SFT は除外グループで Base より有効改善率を上げる（+0.113 [+0.029, +0.218]）。認証済み候補 0.107 対 0.000。"
+      },
+      "not_supported": {
+        "en": "That SFT beats the rule search or Herbie, or few-shot Base (intervals contain 0); generalisation beyond FPBench/Herbie-style expressions; that the public benchmarks were unseen in pre-training.",
+        "ja": "SFT が規則探索・Herbie・few-shot Base を上回ること（区間が0を含む）。FPBench/Herbie 型以外の式への一般化。公開ベンチマークが事前学習に含まれていないこと。"
+      },
+      "runs": [
+        "main-001",
+        "main-001-cpu"
+      ],
+      "exploratory": false
+    },
+    {
+      "id": "R0",
+      "title": {
+        "en": "Pilot on the dev split: Base vs SFT vs rule search vs Herbie",
+        "ja": "dev でのパイロット：Base・SFT・規則探索・Herbie"
+      },
+      "kind": "measured",
+      "figure": "figures/pilot_dev_rates.png",
+      "caption": {
+        "en": "Rates over the 10 dev tasks (10 groups). LLM bars: mean over 3 sampling seeds (k=8 each), whiskers = range; SFT is one training seed. Blue = effective improvement (certified, audit mean down ≥ max(0.1 bit, 10%), p95 not worse); grey = parse-valid; red = certified candidates; green = tasks with a numerically better candidate (certified or numerically checked). Rule search and Herbie are deterministic single runs.",
+        "ja": "dev 10課題（10グループ）での率。LLM の棒は sampling 3 seed（各 k=8）の平均、ひげは範囲。SFT は学習1 seed。青＝有効改善、灰＝構文有効、赤＝認証済み候補、緑＝数値的に良い候補がある課題。規則探索と Herbie は決定論的な1回。"
+      },
+      "supports": {
+        "en": "SFT turns 0/10 into 2/10 effective improvements and lifts parse-valid and certified rates; few-shot formatting alone does not (0/10).",
+        "ja": "SFT は有効改善を 0/10 から 2/10 に上げ、構文有効率と認証率も上げる。few-shot による形式改善だけでは 0/10。"
+      },
+      "not_supported": {
+        "en": "That SFT beats the rule search or Herbie (both also 2/10 on the same tasks), or any held-out claim (n=10, one training seed).",
+        "ja": "SFT が規則探索や Herbie を上回ること（両者も同じ課題で 2/10）、および除外課題での主張（n=10、学習1 seed）。"
+      },
+      "runs": [
+        "pilot-sft-004",
+        "pilot-sft-004-evalsft",
+        "dev-baselines-001"
+      ],
+      "exploratory": false
+    },
+    {
+      "id": "R1",
+      "title": {
+        "en": "Baseline pilot on 12 train/dev tasks (verifier 0.4)",
+        "ja": "train/dev 12課題のベースライン試行（検証器 0.4）"
+      },
+      "kind": "measured",
+      "figure": "figures/pilot_rules_herbie.png",
+      "caption": {
+        "en": "Each marker is one task: x = original audit mean error, y = error of the deployed (or kept) program, both in bits over 4096 audit inputs; markers on the dashed line kept the original. Squares: rule beam search; triangles: Herbie 2.3 guard-fixed, in-contract only. n = 12 tasks in 12 groups, one deterministic run each.",
+        "ja": "各点が1課題：x は元式の監査平均誤差、y は配備（または維持）したプログラムの誤差（いずれも監査4096点のビット）。破線上は元式維持。四角＝規則探索、三角＝契約内の guard 固定 Herbie 2.3。n=12課題・12グループ、各1回の決定論的実行。"
+      },
+      "supports": {
+        "en": "The pipeline separates certified improvements from kept programs; rule search 6/12 and Herbie 4/12 effective improvements on these tasks.",
+        "ja": "パイプラインは認証済み改善と維持を区別できる。これらの課題で規則探索 6/12、Herbie 4/12 が有効改善。"
+      },
+      "not_supported": {
+        "en": "Nothing about LLMs, Base vs SFT, or held-out performance: the rule set was tuned on these tasks (3→5→6 improvements across verifier 0.1→0.4) and n is tiny. These tasks are pinned to train.",
+        "ja": "LLM・Base 対 SFT・除外課題での性能については何も言えない。規則はこれらの課題で調整済み（検証器0.1→0.4で3→5→6件）で n も小さい。これらの課題は train に固定。"
+      },
+      "runs": [
+        "pilot-rules-herbie-001",
+        "pilot-rules-herbie-002",
+        "pilot-rules-herbie-003",
+        "pilot-rules-herbie-004"
+      ],
+      "exploratory": true
+    },
+    {
+      "id": "R2",
+      "title": {
+        "en": "Oracle cross-check: arb vs mpmath interval backend",
+        "ja": "参照値の照合：arb と mpmath 区間演算"
+      },
+      "kind": "measured",
+      "caption": {
+        "en": "Same probe cohorts (seed 7, 64 inputs) for 242 train/dev tasks built with each backend; reference values compared bit for bit.",
+        "ja": "train/dev の 242 課題で同じ probe（seed 7・64入力）を各バックエンドで作成し、参照値をビット単位で比較。"
+      },
+      "supports": {
+        "en": "15488 of 15488 references identical, 0 inputs in one backend only: the certified oracle does not depend on python-flint.",
+        "ja": "15488 点中 15488 点が一致、片方のみの入力は0：認証済み参照値は python-flint に依存しない。"
+      },
+      "not_supported": {
+        "en": "Both backends share the expression evaluator and rounding code, so this checks the enclosure arithmetic, not every line; before the margin fix mpmath gave 16 wrong certified zeros.",
+        "ja": "両バックエンドは式評価と丸めのコードを共有しており、確かめたのは囲み演算であって全行ではない。余裕幅の修正前は mpmath が誤った認証済み 0 を16点返していた。"
+      },
+      "runs": [
+        "analysis/backend_crosscheck.py"
+      ],
+      "exploratory": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": {
+        "en": "The reference oracle certifies correct rounding for every primary-metric input.",
+        "ja": "主指標に入る全入力で参照値の正しい丸めを認証している。"
+      },
+      "state": "CONFIRMED",
+      "kind": "derived",
+      "evidence": "evaluate.reference, tests/test_semantics.py",
+      "scope": {
+        "en": "ops of spec v0.1; arb (python-flint 0.7.1)",
+        "ja": "仕様 v0.1 の演算、arb (python-flint 0.7.1)"
+      }
+    },
+    {
+      "id": "C2",
+      "text": {
+        "en": "Certified candidates are equal to the original wherever it is defined on the branch box.",
+        "ja": "認証済み候補は分岐の入力箱上で元式が定義される全点で元式と等しい。"
+      },
+      "state": "MODEL_INFERENCE",
+      "kind": "derived",
+      "evidence": {
+        "en": "per-rule reasoning + random-point soundness tests; no machine-checked proof",
+        "ja": "規則ごとの推論と乱点での健全性検査。機械検証された証明はない"
+      },
+      "scope": {
+        "en": "rules.py at verifier 0.4; reviewer fuzz of 1,109 two-step chains (at 0.3) found no unsound result",
+        "ja": "検証器 0.4 の rules.py。レビュー担当の2段連鎖1,109件のファズ（0.3時点）で不健全な結果なし"
+      }
+    },
+    {
+      "id": "C3",
+      "text": {
+        "en": "SFT improves the effective-improvement rate over Base.",
+        "ja": "SFT は Base より有効改善率を上げる。"
+      },
+      "state": "EXPERIMENT_CHECK_REQUIRED",
+      "kind": "hypothesis",
+      "evidence": "—",
+      "scope": "—"
+    },
+    {
+      "id": "C4",
+      "text": {
+        "en": "macOS libm differs from correct rounding on 6/3000 exp and 2/3000 expm1 random inputs (≤1 ulp).",
+        "ja": "macOS の libm は乱数入力 exp 3000件中6件、expm1 3000件中2件で正しい丸めと異なる（1ulp以内）。"
+      },
+      "state": "CONFIRMED",
+      "kind": "measured",
+      "evidence": "analysis/libm_vs_cr.py → analysis/libm_vs_cr.json",
+      "scope": "macOS 27.0.1 arm64"
+    },
+    {
+      "id": "C5",
+      "text": {
+        "en": "On dev, SFT (seed 0) yields effective improvements on 2/10 tasks vs 0/10 for Base, the same 2 tasks the rule search solves.",
+        "ja": "dev で SFT（seed 0）は 2/10 課題で有効改善、Base は 0/10。規則探索が解く2課題と同じ。"
+      },
+      "state": "CONFIRMED",
+      "kind": "measured",
+      "evidence": "runs/pilot-sft-004, runs/dev-baselines-001, analysis/pilot_compare.md",
+      "scope": {
+        "en": "dev split of pool v1 (10 tasks), k=8, 3 sampling seeds, 1 training seed",
+        "ja": "pool v1 の dev（10課題）、k=8、sampling 3 seed、学習1 seed"
+      }
+    },
+    {
+      "id": "C6",
+      "text": {
+        "en": "Post-training Qwen3-4B on verified rewrites raises the effective-improvement rate over Base on held-out expression groups.",
+        "ja": "検証済み書換で Qwen3-4B を事後学習すると、除外した式グループで Base より有効改善率が上がる。"
+      },
+      "state": "CONFIRMED",
+      "kind": "measured",
+      "evidence": "analysis/main_result.md: SFT − Base +0.113 [+0.029, +0.218]",
+      "scope": {
+        "en": "pool v1 test (54 tasks, 40 groups), k=8, 3 training x 3 sampling seeds, verifier 0.4",
+        "ja": "pool v1 の test（54課題・40グループ）、k=8、学習3×sampling 3 seed、検証器 0.4"
+      }
+    },
+    {
+      "id": "C7",
+      "text": {
+        "en": "SFT is not better than a rule search over the same rewrite space.",
+        "ja": "SFT は同じ書換空間の規則探索より良いとは言えない。"
+      },
+      "state": "CONFIRMED",
+      "kind": "measured",
+      "evidence": "SFT − rules -0.053 [-0.167, +0.051]",
+      "scope": {
+        "en": "same as C6",
+        "ja": "C6 と同じ"
+      }
+    }
+  ],
+  "literature": [
+    {
+      "title": "Assessing Large Language Models for Stabilizing Numerical Expressions in Scientific Software",
+      "authors": "T. Nguyen, K. Sundararajah, M. A. Gulzar",
+      "year": "2026",
+      "venue": "arXiv 2604.04854v4",
+      "url": "https://arxiv.org/abs/2604.04854v4",
+      "category": "closest",
+      "status": "full_text_read",
+      "note": {
+        "en": "Prompted LLMs vs Herbie on 2,037 composed expressions; no training; LLM rewrites were inequivalent in >46% of cases; constants and branches were frequent failure points. Motivates our protected grammar and certification.",
+        "ja": "2,037 個の合成式で、プロンプトのみの LLM と Herbie を比較。学習なし。LLM の書換は46%超で非等価、定数と分岐が主な失敗点。保護文法と認証を採る動機。"
+      }
+    },
+    {
+      "title": "Herbie 2.3 (documentation: input format, options, error measure)",
+      "authors": "Herbie project",
+      "year": "2026",
+      "venue": "herbie.uwplse.org",
+      "url": "https://herbie.uwplse.org/doc/latest/input.html",
+      "category": "method",
+      "status": "full_text_read",
+      "note": {
+        "en": "Baseline; installed natively (Racket 9.3). Bits-of-error definition matches ours (log2(1+n)).",
+        "ja": "比較対象。ネイティブ導入（Racket 9.3）。誤差ビットの定義（log2(1+n)）は本研究と同じ。"
+      }
+    },
+    {
+      "title": "FPBench benchmarks",
+      "authors": "FPBench project",
+      "year": "2026",
+      "venue": "GitHub FPBench/FPBench @408c85c0",
+      "url": "https://github.com/FPBench/FPBench",
+      "category": "data",
+      "status": "full_text_read",
+      "note": {
+        "en": "MIT license; task source together with Herbie's bench/ (MIT).",
+        "ja": "MIT ライセンス。Herbie の bench/（MIT）とともに課題の出典。"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "text": {
+        "en": "SFT ≈ rule search on test: the usefulness claim must stay modest.",
+        "ja": "test で SFT ≈ 規則探索：有用性の主張は控えめに。"
+      }
+    },
+    {
+      "severity": "medium",
+      "text": {
+        "en": "Teacher answers are nearly all from the rule search; SFT may learn the certifier's vocabulary rather than numerical skill (Hc4).",
+        "ja": "教師解がほぼ規則探索由来で、SFT が数値的な技能ではなく認証器の語彙を学ぶ恐れ（Hc4）。"
+      }
+    },
+    {
+      "severity": "medium",
+      "text": {
+        "en": "mpmath 1.3.0's interval exp is not rigorous at tiny arguments; the mpmath backend relies on a 4-ulp outward margin.",
+        "ja": "mpmath 1.3.0 の区間 exp は極小引数で厳密でなく、mpmath バックエンドは4ulpの外向き余裕幅に依存。"
+      }
+    },
+    {
+      "severity": "medium",
+      "text": {
+        "en": "Post-training submissions must publish model, dataset and writeup and post on X; each needs your approval later.",
+        "ja": "事後学習部門はモデル・データ・writeup の公開と X 投稿が必要。いずれも後で承認が要る。"
+      }
+    },
+    {
+      "severity": "low",
+      "text": {
+        "en": "Halo's CLAUDE.md keeps Markdown to agent-docs/, human-docs/ and skills/; the project's own docs live in simulation/docs as the execution plan asks. Revisit before the public submission if the judges' review applies Halo's house rules to simulation/.",
+        "ja": "Halo の CLAUDE.md は Markdown を agent-docs/・human-docs/・skills/ に限っているが、本案件の文書は実行計画どおり simulation/docs にある。公開提出前に、審査が simulation/ にも Halo の規約を適用するか再確認する。"
+      }
+    },
+    {
+      "severity": "low",
+      "text": {
+        "en": "Pool v1 admits programs containing fma (evaluation only); candidates may not use it.",
+        "ja": "pool v1 は fma を含む元プログラムを含む（評価のみ）。候補は fma を使えない。"
+      }
+    }
+  ],
+  "paper": null,
+  "repo": {
+    "github": "dorakingx/halo-private",
+    "private": true,
+    "pushed": "verified"
+  },
+  "log": [
+    {
+      "date": "2026-12-02",
+      "phase": "design",
+      "summary": {
+        "en": "Design phase started from the execution prompt; Brave browser rule added on request.",
+        "ja": "実行プロンプトに基づき設計フェーズを開始。依頼により Brave ブラウザ利用の規則を追加。"
+      },
+      "human": "ブラウザを操作する際は、私が使っているbraveブラウザを操作するようにして スキルも更新して"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "design",
+      "summary": {
+        "en": "Evaluator, verifier, pools and baseline pilot done; PP-DESIGN-01 opened.",
+        "ja": "評価器・検証器・課題プール・ベースライン試行を完了。PP-DESIGN-01 を提示。"
+      },
+      "human": ""
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "pilot",
+      "summary": {
+        "en": "PP-GPU-01 decided: wait for NVIDIA Brev (no card); generic GPU-host pilot script added.",
+        "ja": "PP-GPU-01 を決定：カードを使わず NVIDIA Brev を待つ。任意の GPU 機向けパイロットスクリプトを追加。"
+      },
+      "human": "Brev（明日開始の見込み）を待ちます"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "pilot",
+      "summary": {
+        "en": "PP-DESIGN-01 decided (A); setup, acknowledgment, teacher set, backend cross-check, eval command and Modal job done; blocked on GPU account.",
+        "ja": "PP-DESIGN-01 を A で決定。セットアップ・同意・教師データ・バックエンド照合・評価コマンド・Modal ジョブを完了。GPU アカウント待ち。"
+      },
+      "human": "A で進めて / 全て自動で実行して"
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "pilot",
+      "summary": {
+        "en": "HF credits claimed; GPU path switched to HF Jobs (no card).",
+        "ja": "HF クレジットを受領し、GPU の経路を HF Jobs（カード不要）に変更。"
+      },
+      "human": "hugging daceのクレジットが届いていますが、これではダメなのですか？"
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "pilot",
+      "summary": {
+        "en": "Pilot on HF Jobs: SFT 2/10, Base 0/10, rules 2/10, Herbie 2/10 on dev; $1.33. PP-MAIN-01 opened.",
+        "ja": "HF Jobs でパイロット：dev で SFT 2/10・Base 0/10・規則 2/10・Herbie 2/10、$1.33。PP-MAIN-01 を提示。"
+      },
+      "human": "完了しました"
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "main",
+      "summary": {
+        "en": "Main run done: SFT − Base +0.113 [+0.029, +0.218] (positive); SFT vs rules null. $5.50 total. PP-SUB-01 opened.",
+        "ja": "本実験完了：SFT − Base +0.113 [+0.029, +0.218]（正）、SFT と規則探索の差は未決着。累計 $5.50。PP-SUB-01 を提示。"
+      },
+      "human": "A：今すぐ実行"
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "submission",
+      "summary": {
+        "en": "Submission package prepared privately; clean-branch rerun reproduces adapter 0.130 / base 0.000. PP-PUB-01 and PP-TRAJ-01 opened.",
+        "ja": "提出物を非公開で準備。クリーンなブランチからの再実行でアダプタ 0.130・Base 0.000 を再現。PP-PUB-01 と PP-TRAJ-01 を提示。"
+      },
+      "human": "A：提出準備"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "adapter": "/mnt/pp/checkpoints/pp-sft-teacher_v1-seed0/checkpoint-42",
+ "split": "dev",
+ "k": 8,
+ "sampling_seed": 2,
+ "prompt_style": "zero",
+ "prompt_version": "pp-prompt-0.1",
+ "verifier_version": "pp-verifier-0.4",
+ "numeric": {
+  "backend": "mpmath",
+  "python_flint": null,
+  "mpmath": "1.3.0"
+ },
+ "pool_sha256_tasks": "a90803a198843aa5c09bdef38a1c2e9b07e15bfc5db5be4c11c5f902e00b20a8",
+ "n_tasks": 10,
+ "n_groups": 10,
+ "effective_rate_k": 0.2,
+ "effective_rate_k1": 0.2,
+ "parse_valid_rate": 0.9375,
+ "certified_rate": 0.2,
+ "numcheck_improved_rate": 0.2,
+ "seconds": {
+  "cohorts": 0.9,
+  "generation": 12.5,
+  "total": 73.1
+ },
+ "generated_tokens": 4060,
+ "device": "cuda",
+ "gpu": "NVIDIA H200",
+ "peak_vram_gb": 18.01,
+ "tasks": [
+  {
+   "task_id": "fpb-bb1a242316",
+   "group": "g-bc083186",
+   "orig_audit_mean": 25.36898179233984,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-cfd1acd3ac",
+   "group": "g-f19b5ddc",
+   "orig_audit_mean": 27.290098810943952,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(expm1 x)"
+    },
+    "audit_mean": 0.0,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "k1": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(expm1 x)"
+    },
+    "audit_mean": 0.0,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 1.0,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-b8eca9b2a4",
+   "group": "g-ab8f87aa",
+   "orig_audit_mean": 19.15484565518807,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-b150358100",
+   "group": "g-d82078a8",
+   "orig_audit_mean": 27.743261437378578,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "y"
+    },
+    "audit_mean": 0.0,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "k1": {
+    "deployed": true,
+    "candidate": {
+     "b0": "y"
+    },
+    "audit_mean": 0.0,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 1.0,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-8c63e06071",
+   "group": "g-307d64ba",
+   "orig_audit_mean": 4.7857792594395345,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-eb106dc0d5",
+   "group": "g-dbc50b5a",
+   "orig_audit_mean": 6.1856269119016405,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-a20aedce38",
+   "group": "g-47d42652",
+   "orig_audit_mean": 53.427446041481815,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-c721a10266",
+   "group": "g-37dfc280",
+   "orig_audit_mean": 53.395367688305654,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-dd097904ff",
+   "group": "g-47ac38fe",
+   "orig_audit_mean": 7.282549332808786,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.375,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-21c90385b3",
+   "group": "g-879aa074",
+   "orig_audit_mean": 26.18096193475629,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  }
+ ]
+}

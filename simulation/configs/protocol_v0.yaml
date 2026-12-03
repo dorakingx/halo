@@ -1,0 +1,61 @@
+# PrecisionPatch protocol v0 (DRAFT, not locked). Lock = PP-DESIGN-01 approval; then record sha256 + commit.
+protocol_version: v0-draft
+semantics_spec: docs/semantics.md          # spec v0.1
+verifier_version: pp-verifier-0.4
+binary64:
+  basic_ops: ieee754-rn-even-no-fma          # + - * / sqrt neg fabs
+  transcendental: correctly-rounded          # log exp log1p expm1 via certified arb (python-flint 0.7.1)
+  signed_zero: equal                         # zero sign not preserved/guaranteed in v0.1
+oracle:
+  precisions_bits: [128, 256, 512, 1024, 2048, 4096]
+  primary_metric_inputs: certified_rounding  # precision_stable reported separately
+grammar:
+  ops: [+, -, "*", /, neg, fabs, sqrt, log, exp, log1p, expm1]
+  max_vars: 3                                 # proposal (spec says 1-2 in principle); PP-DESIGN-01
+  max_nodes: 64
+  max_depth: 16
+  candidate_int_literals: [-16, 16]
+  guards: var-vs-constant, fixed, binary64-decided
+cohort:
+  n_probe: 256
+  n_audit: 4096
+  cohort_seed: 0
+  strata: {regular: 0.625, boundary: 0.125, near_zero: 0.125, extreme: 0.125}
+eligibility:
+  min_probe_inputs: 128
+  min_audit_inputs: 2048
+  min_fixable_headroom_bits: 1.0              # original probe mean minus constant floor; original program only
+split:
+  pool: data/pool_v1_proposal.json             # sha256_tasks a90803a198843aa5c09bdef38a1c2e9b07e15bfc5db5be4c11c5f902e00b20a8
+  unit: group                                  # canonical skeleton (comm., renaming) or name-stem union
+  seed: precisionpatch-split-v1
+  exact_counts_over_headroom_groups: {test: 40, dev: 10, train: rest}
+  no_headroom_groups: train
+  pinned_to_train: design-phase tasks (36)
+metric:
+  bits: log2(1 + ulp_distance)
+  fail_bits: 64
+  effective_improvement:
+    mean_drop_bits: max(0.1, 0.1 * orig_mean)
+    p95_not_worse: true
+    new_nonfinite_allowed: 0
+    semantic_status_required: certified
+selector:
+  policy: primary                              # certified only; 'relaxed' adds numerically_checked (ablation)
+  rank: [probe_mean_b, nodes, candidate_index]
+methods:
+  rules: {beam: 8, depth: 4, max_expansions: 4000, k: 8}
+  herbie: {timeout_s_per_task: 60, split_over_branches: true, seed: 1, version: "2.3 (racket -l herbie, Racket 9.3)"}
+  llm:
+    model: Qwen/Qwen3-4B-Instruct-2507
+    revision: cdbee75f17c01a7cc42f958dc650907174af0554
+    thinking: none (instruct-2507 is the non-thinking variant)
+    prompt_version: pp-prompt-0.1
+    k: [1, 8]
+    greedy_first: true
+    temperature: 0.7
+    top_p: 0.95
+    max_new_tokens: 384
+    sampling_seeds: [0, 1, 2]
+statistics:
+  bootstrap: {unit: group, resamples: 10000, ci: 0.95}

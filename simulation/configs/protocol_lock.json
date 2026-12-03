@@ -1,0 +1,46 @@
+{
+ "decision": "PP-DESIGN-01",
+ "option": "A",
+ "decided": "2026-12-02",
+ "human": "A で進めて",
+ "locked_at_commit": "e0080c507df327643579cf35af7fa79565e9b7dc",
+ "protocol": "configs/protocol_v0.yaml",
+ "verifier_version": "pp-verifier-0.4",
+ "pool": "data/pool_v1_proposal.json",
+ "pool_sha256_tasks": "a90803a198843aa5c09bdef38a1c2e9b07e15bfc5db5be4c11c5f902e00b20a8",
+ "files_sha256": {
+  "docs/experiment-design.md": "abd104b33b065c167af4233bfb84aba3277a33f357a8bc7387f4a23193925105",
+  "docs/semantics.md": "0eda0ffd45121df92e214bfba6b381fd31659972b5ad4f88da61e1381d267dcf",
+  "configs/protocol_v0.yaml": "99a52489d41eda35c50df3f9825bb38ea87f79b8a9f170a5344d7b85c53f33a5",
+  "data/pool_v1_proposal.json": "07510370fb5d1ae9ff01b93828f7f9605c984d5b8530144aa67cd6d3c5f150a1",
+  "src/precisionpatch/__init__.py": "35b0b1e391e0416fe91e56fe785ad128271f23d37a893dabc4c9fad53a8e8542",
+  "src/precisionpatch/baselines.py": "b4d2748995c69bf611b10f1c28d3de418e47f22d5530bbdd0dbca7c365d1646c",
+  "src/precisionpatch/evaluate.py": "1768a1693de11360732d406caefbda631b87e92b547e8cd1758028fbce01444a",
+  "src/precisionpatch/expr.py": "1c8b17e167444b90258a3660c906ff7b877b096a9e3d2e1fbe7f0afc945d9489",
+  "src/precisionpatch/fp64.py": "e58c64cae2ac67e889d419de2d1a548a71bf7a3f808b0dcb17d97eced59be3f7",
+  "src/precisionpatch/llm.py": "0c7d61240ebad31a182953d360f455de2adf677a399fcafa00dd6211ea1ecb68",
+  "src/precisionpatch/pool.py": "ee121e82016f9f5b0946f03a7eefb770f650babd4332e4cf7199039f498a1c7d",
+  "src/precisionpatch/rules.py": "dd15859768f2a0d96eb3f368f56fca406c6e241f17bf8f145c3b9e614ae163fb",
+  "src/precisionpatch/task.py": "83ea9c6fe68afaeb19f8275f53e60a188acd9de20c447ceb1f3e6199bfb4a633",
+  "src/precisionpatch/util.py": "3a3d1042dc596d208b6db40433bf824e15bb5fd9b0cc4041f06bf04fde97445e",
+  "src/precisionpatch/verify.py": "d6b493875c6a0346228d1af1b7aa2e41623869edb73d858fc7066e483c9b8f93"
+ },
+ "pilot_scope": {
+  "teacher_data": "train split only (pool v1) + generated variants of train skeletons; <=2 CPU-hours local",
+  "sft": "one Halo LoRA SFT of Qwen/Qwen3-4B-Instruct-2507 @cdbee75f, seed 0, 1xH100 via Modal credits",
+  "eval": "dev only: Base vs SFT, k=1 and k=8, 3 sampling seeds; few-shot Base format control",
+  "caps": {
+   "gpu_hours": 2,
+   "credits_usd": 10,
+   "paid_beyond_credits": 0,
+   "single_job_minutes": 45
+  },
+  "stop_rules": [
+   "GPU 2 h or $10 reached",
+   "a single job over 45 min",
+   "contamination check fails",
+   "SFT parse-valid rate on dev below 50%"
+  ]
+ },
+ "amendments_after_lock": []
+}

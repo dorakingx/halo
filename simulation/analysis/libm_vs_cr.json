@@ -1,0 +1,23 @@
+{
+ "platform": "macOS-27.0.1-arm64-arm-64bit",
+ "machine": "arm64",
+ "n": 3000,
+ "results": {
+  "exp": {
+   "mismatches": 6,
+   "max_ulp": 1
+  },
+  "expm1": {
+   "mismatches": 2,
+   "max_ulp": 1
+  },
+  "log": {
+   "mismatches": 0,
+   "max_ulp": 0
+  },
+  "log1p": {
+   "mismatches": 0,
+   "max_ulp": 0
+  }
+ }
+}

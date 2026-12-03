@@ -1,0 +1,28 @@
+[project]
+name = "precisionpatch"
+version = "0.1.0"
+description = "PrecisionPatch: semantics-preserving numerical expression repair as an LLM post-training task (Halo Competition, ft-hf)."
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+  "python-flint==0.7.1",
+  "mpmath==1.3.0",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "matplotlib>=3.8"]
+llm = ["torch>=2.5", "transformers>=4.51", "accelerate>=1.0"]
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/precisionpatch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

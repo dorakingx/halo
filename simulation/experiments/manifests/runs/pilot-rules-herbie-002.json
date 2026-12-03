@@ -1,0 +1,41 @@
+{
+  "run_id": "pilot-rules-herbie-002",
+  "started": "2026-12-02T08:42:26.687632+00:00",
+  "tier": "smoke",
+  "note": "rerun of pilot-001 with verifier 0.2 (rule additions from pilot-001 evidence); same 12 train/dev tasks",
+  "git_commit": "a7d02b5d56f41fd53ab51a26f8fa7770c5405388",
+  "git_branch": "work",
+  "dirty_tree": true,
+  "command": [
+    ".venv/bin/python",
+    "scripts/pilot.py",
+    "--run-id",
+    "pilot-rules-herbie-002",
+    "--n-tasks",
+    "12",
+    "--splits",
+    "train,dev",
+    "--min-headroom",
+    "1.0",
+    "--methods",
+    "original,rules,herbie"
+  ],
+  "cwd": "simulation/ (redacted absolute path)",
+  "config": "configs/protocol_v0.yaml",
+  "config_sha256": "1290a061ef1ab9b32aced05874eaa1964e499c4dcb1ceb38ab50645ff46daef3",
+  "seed": "0",
+  "python": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "redacted",
+  "exit_status": 0,
+  "stopping_reason": "completed",
+  "runtime_seconds": 114.907,
+  "finished": "2026-12-02T08:44:21.921236+00:00",
+  "log": "experiments/manifests/runs/pilot-rules-herbie-002.log",
+  "included_in_analysis": null,
+  "exclusion_reason": null,
+  "exclusion_rule_predeclared": null,
+  "redactions": [
+    "cwd and hostname redacted before commit (local machine details); everything else as recorded"
+  ]
+}

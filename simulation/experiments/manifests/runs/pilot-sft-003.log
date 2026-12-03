@@ -1,0 +1,20 @@
+Sync plan: /var/folders/wg/yck688tn1pn8cvxftb4_x19r0000gn/T/tmp.qNwry49nKc/simulation -> hf://buckets/doraking/precisionpatch-runs/code/pilot-sft-003/simulation
+  Uploads: 61
+  Downloads: 0
+  Deletes: 0
+  Skips: 0
+Syncing...
+Sync completed.
+Job started with ID: 6b10ea472568543f63de8ff4
+View at: https://huggingface.co/jobs/doraking/6b10ea472568543f63de8ff4
+bash: rm -rf /workspace/simulation && cp -r /mnt/pp/code/pilot-sft-003/simulation /workspace/simulation && cd /workspace && bash simulation/infra/in_image_pilot.sh sft pilot-sft-003 /mnt/pp: No such file or directory
+Job started with ID: 6b10ea502568543f63de8ffb
+View at: https://huggingface.co/jobs/doraking/6b10ea502568543f63de8ffb
+bash: rm -rf /workspace/simulation && cp -r /mnt/pp/code/pilot-sft-003/simulation /workspace/simulation && cd /workspace && bash simulation/infra/in_image_pilot.sh eval pilot-sft-003 /mnt/pp: No such file or directory
+Sync plan: hf://buckets/doraking/precisionpatch-runs/runs/pilot-sft-003 -> simulation/runs/pilot-sft-003
+  Uploads: 0
+  Downloads: 0
+  Deletes: 0
+  Skips: 0
+Nothing to sync.
+results in simulation/runs/pilot-sft-003

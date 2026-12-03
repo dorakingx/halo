@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5747.90it/s]
+== fpb-27b4565b40 expq2 (section 3.11) | (/ (exp x) (- (exp x) c0)) | orig audit mean 1.75
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0}  sel_k eff=False audit_mean=1.75
+   llm      gen    27.3s  cands 4  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 4, 'rejected': 0, 'unchanged': 0}  sel_k eff=False audit_mean=1.75
+== fpb-3c3bfae27c exp1x | (/ (- (exp x) c0) x) | orig audit mean 2.22
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0}  sel_k eff=False audit_mean=2.22
+   llm      gen     1.9s  cands 4  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 4, 'rejected': 0, 'unchanged': 0}  sel_k eff=False audit_mean=2.22

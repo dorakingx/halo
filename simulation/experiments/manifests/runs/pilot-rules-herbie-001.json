@@ -1,0 +1,41 @@
+{
+  "run_id": "pilot-rules-herbie-001",
+  "started": "2026-12-02T08:38:52.971374+00:00",
+  "tier": "smoke",
+  "note": "design-phase baseline pilot: original, rule beam, guard-fixed Herbie on 12 train/dev tasks with >=1 bit headroom; no LLM",
+  "git_commit": "a7d02b5d56f41fd53ab51a26f8fa7770c5405388",
+  "git_branch": "work",
+  "dirty_tree": true,
+  "command": [
+    ".venv/bin/python",
+    "scripts/pilot.py",
+    "--run-id",
+    "pilot-rules-herbie-001",
+    "--n-tasks",
+    "12",
+    "--splits",
+    "train,dev",
+    "--min-headroom",
+    "1.0",
+    "--methods",
+    "original,rules,herbie"
+  ],
+  "cwd": "simulation/ (redacted absolute path)",
+  "config": "configs/protocol_v0.yaml",
+  "config_sha256": "fe1d8ed55bf61388855eddf545f1c022658d46a03233133dd0786a59e0e63ac7",
+  "seed": "0",
+  "python": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "redacted",
+  "exit_status": 0,
+  "stopping_reason": "completed",
+  "runtime_seconds": 68.577,
+  "finished": "2026-12-02T08:40:01.749967+00:00",
+  "log": "experiments/manifests/runs/pilot-rules-herbie-001.log",
+  "included_in_analysis": null,
+  "exclusion_reason": null,
+  "exclusion_rule_predeclared": null,
+  "redactions": [
+    "cwd and hostname redacted before commit (local machine details); everything else as recorded"
+  ]
+}

@@ -1,0 +1,18 @@
+Variables: x
+Constants (ID = exact value; the program uses the binary64 rounding of each):
+  c0 = 4 (decimal-real)
+  c1 = 2 (decimal-real)
+Program (guards are fixed):
+  (- (sqrt (+ (* x x) c0)) c1)
+Branches:
+  b0: (- (sqrt (+ (* x x) c0)) c1)   [input box: 0 <= x <= 0.001; current error on sample inputs: mean 21.55 bits, p95 61.10 bits]
+
+Output contract:
+- Answer with one JSON object and nothing else: {"edits": {"<branch id>": "<FPCore expression>"}}.
+- To keep the program unchanged, answer {"edits": {}}.
+- Expressions use prefix FPCore syntax, e.g. (/ x (+ (sqrt (+ x c0)) c0)).
+- Allowed operators: *, +, -, /, exp, expm1, fabs, log, log1p, sqrt (and (- a) for negation).
+- Use only the listed variables, the constant IDs (c0, c1, ...) and integer literals from -16 to 16. No other numbers, no if, no let.
+- The new body must equal the old one as a real-valued function wherever the old one is defined on the branch's input box, and must be defined there.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5234.28it/s]
+  warnings.warn('resource_tracker: There appear to be %d '

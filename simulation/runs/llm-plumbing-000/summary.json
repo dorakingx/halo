@@ -1,0 +1,373 @@
+[
+ {
+  "task_id": "fpb-27b4565b40",
+  "name": "expq2 (section 3.11)",
+  "body": "(/ (exp x) (- (exp x) c0))",
+  "group": "g-3a3149c0",
+  "split": "dev",
+  "cohort_s": 0.0,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 10880,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 6065,
+   "duplicate": 2079,
+   "short_near_zero": 544
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 1.270185166095604,
+   "p95_b": 5.584962500721156,
+   "max_b": 49.606658377587266,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.0,
+    "extreme": 0.0,
+    "regular": 1.6935802214608053
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 1.7462975496905124,
+   "p95_b": 13.468624042918018,
+   "max_b": 51.52773978181633,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.0,
+    "extreme": 0.0,
+    "regular": 2.3283967329206834
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 0.0014751659473404288,
+    "cpu_s": 6.699999999959516e-05,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.7462975496905124,
+      "p95_b": 13.468624042918018,
+      "max_b": 51.52773978181633,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 2.3283967329206834
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.7462975496905124,
+      "p95_b": 13.468624042918018,
+      "max_b": 51.52773978181633,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 2.3283967329206834
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "llm": {
+    "generate_s": 27.332258915994316,
+    "cpu_s": 4.462669,
+    "cost": {
+     "greedy": {
+      "wall_s": 22.563578166998923,
+      "cpu_s": 0.0,
+      "gpu_s": 0.0,
+      "evals": 0,
+      "tokens_in": 383,
+      "tokens_out": 69,
+      "notes": {
+       "device": "mps"
+      }
+     },
+     "sampled": {
+      "wall_s": 4.7387397499987856,
+      "cpu_s": 0.0,
+      "gpu_s": 0.0,
+      "evals": 0,
+      "tokens_in": 1149,
+      "tokens_out": 129,
+      "notes": {
+       "device": "mps"
+      }
+     }
+    },
+    "notes": {
+     "outputs": [
+      {
+       "status": "not_json",
+       "text": "{\"edits\": {\"b0\": \"/(-1.79769e+308 <= x <= 710)\"}}\n\nThe branch body has been updated to include the guard condition that ensures the input x falls within the specified range. This change maintains the program's functionality while improving the floating-point accuracy."
+      },
+      {
+       "status": "not_json",
+       "text": "{\"edits\": {\"b0\": \"/ (exp x) (- (exp x) c0)\"}}\n\nThe branch body has been updated to the same function as before."
+      },
+      {
+       "status": "ok",
+       "text": "{\"edits\": {\"b0\": \"/(-1.79769e+308 - 710)\"}}"
+      },
+      {
+       "status": "ok",
+       "text": "```json\n{\"edits\": {\"b0\": \"/(-1.79769e+308 710 1.27 5.58)\"}}\n```"
+      }
+     ],
+     "prompt_chars": 1251
+    },
+    "n_candidates": 4,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 4,
+     "rejected": 0,
+     "unchanged": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.7462975496905124,
+      "p95_b": 13.468624042918018,
+      "max_b": 51.52773978181633,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 2.3283967329206834
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.7462975496905124,
+      "p95_b": 13.468624042918018,
+      "max_b": 51.52773978181633,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 2.3283967329206834
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-3c3bfae27c",
+  "name": "exp1x",
+  "body": "(/ (- (exp x) c0) x)",
+  "group": "g-b94bae83",
+  "split": "train",
+  "cohort_s": 0.0,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 0,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 0,
+   "duplicate": 878
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 2.335220223446419,
+   "p95_b": 5.321928094887363,
+   "max_b": 5.643856189774724,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 2.9702554792804166,
+    "extreme": 0.4375,
+    "near_zero": 3.9713859376833343,
+    "regular": 2.2605240741215207
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 2.216117946660561,
+   "p95_b": 5.285402218862249,
+   "max_b": 5.672425341971495,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 2.3461071994846985,
+    "extreme": 0.53515625,
+    "near_zero": 4.343031912604323,
+    "regular": 2.1009296422390937
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 1.3874960131943226e-05,
+    "cpu_s": 3.700000000250725e-05,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 2.216117946660561,
+      "p95_b": 5.285402218862249,
+      "max_b": 5.672425341971495,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 2.3461071994846985,
+       "extreme": 0.53515625,
+       "near_zero": 4.343031912604323,
+       "regular": 2.1009296422390937
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 2.216117946660561,
+      "p95_b": 5.285402218862249,
+      "max_b": 5.672425341971495,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 2.3461071994846985,
+       "extreme": 0.53515625,
+       "near_zero": 4.343031912604323,
+       "regular": 2.1009296422390937
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "llm": {
+    "generate_s": 1.893068665987812,
+    "cpu_s": 0.819545999999999,
+    "cost": {
+     "greedy": {
+      "wall_s": 0.6083116669906303,
+      "cpu_s": 0.0,
+      "gpu_s": 0.0,
+      "evals": 0,
+      "tokens_in": 371,
+      "tokens_out": 20,
+      "notes": {
+       "device": "mps"
+      }
+     },
+     "sampled": {
+      "wall_s": 1.2760056250263005,
+      "cpu_s": 0.0,
+      "gpu_s": 0.0,
+      "evals": 0,
+      "tokens_in": 1113,
+      "tokens_out": 72,
+      "notes": {
+       "device": "mps"
+      }
+     }
+    },
+    "notes": {
+     "outputs": [
+      {
+       "status": "ok",
+       "text": "{\"edits\": {\"b0\": \"/ (- (exp x) c0) x\"}}"
+      },
+      {
+       "status": "ok",
+       "text": "{\"edits\": {\"b0\": \"/ (exp x) c0 x\"}}"
+      },
+      {
+       "status": "ok",
+       "text": "{\"edits\": {\"b0\": \"/ (- (exp x) c0) x\"}}"
+      },
+      {
+       "status": "ok",
+       "text": "```json\n{\"edits\": {\"b0\": \"/ (- (exp x) c0) x\"}}\n```"
+      }
+     ],
+     "prompt_chars": 1230
+    },
+    "n_candidates": 4,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 4,
+     "rejected": 0,
+     "unchanged": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 2.216117946660561,
+      "p95_b": 5.285402218862249,
+      "max_b": 5.672425341971495,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 2.3461071994846985,
+       "extreme": 0.53515625,
+       "near_zero": 4.343031912604323,
+       "regular": 2.1009296422390937
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 2.216117946660561,
+      "p95_b": 5.285402218862249,
+      "max_b": 5.672425341971495,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 2.3461071994846985,
+       "extreme": 0.53515625,
+       "near_zero": 4.343031912604323,
+       "regular": 2.1009296422390937
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ }
+]

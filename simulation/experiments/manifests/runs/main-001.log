@@ -1,0 +1,71 @@
+Sync plan: /var/folders/wg/yck688tn1pn8cvxftb4_x19r0000gn/T/tmp.dBCqu9lajY/simulation -> hf://buckets/doraking/precisionpatch-runs/code/main-001/simulation
+  Uploads: 73
+  Downloads: 0
+  Deletes: 0
+  Skips: 0
+Syncing...
+Sync completed.
+Job started with ID: 6b10ffa12568543f63debf5e
+View at: https://huggingface.co/jobs/doraking/6b10ffa12568543f63debf5e
+[2026-12-03T05:35:53Z] start sft-seed0
+[2026-12-03T05:38:01Z] end sft-seed0 rc=0 wall_s=128
+[2026-12-03T05:38:02Z] phase sft-0 done
+Job started with ID: 6b11003c2568543f63dec041
+View at: https://huggingface.co/jobs/doraking/6b11003c2568543f63dec041
+[2026-12-03T05:38:27Z] start sft-seed1
+[2026-12-03T05:40:36Z] end sft-seed1 rc=0 wall_s=129
+[2026-12-03T05:40:37Z] phase sft-1 done
+Job started with ID: 6b1100d72568543f63dec134
+View at: https://huggingface.co/jobs/doraking/6b1100d72568543f63dec134
+[2026-12-03T05:41:54Z] start sft-seed2
+[2026-12-03T05:44:04Z] end sft-seed2 rc=0 wall_s=130
+[2026-12-03T05:44:05Z] phase sft-2 done
+'peer closed connection without sending complete message body (incomplete chunked read)' thrown while requesting jobs /logs for job_id='6b1101a7219d723235d5f01b'
+Retrying in 1s [Retry 1/5].
+Job started with ID: 6b1101a7219d723235d5f01b
+View at: https://huggingface.co/jobs/doraking/6b1101a7219d723235d5f01b
+[2026-12-03T05:44:30Z] start test-base-zero-s0
+[2026-12-03T05:49:18Z] end test-base-zero-s0 rc=0 wall_s=288
+[2026-12-03T05:49:18Z] start test-base-zero-s1
+[2026-12-03T05:50:52Z] end test-base-zero-s1 rc=0 wall_s=94
+[2026-12-03T05:50:53Z] start test-base-zero-s2
+[2026-12-03T05:52:12Z] end test-base-zero-s2 rc=0 wall_s=79
+[2026-12-03T05:52:13Z] start test-base-fewshot-s0
+[2026-12-03T05:53:23Z] end test-base-fewshot-s0 rc=0 wall_s=70
+[2026-12-03T05:53:23Z] start test-base-fewshot-s1
+[2026-12-03T05:54:27Z] end test-base-fewshot-s1 rc=0 wall_s=64
+[2026-12-03T05:54:27Z] start test-base-fewshot-s2
+[2026-12-03T05:55:29Z] end test-base-fewshot-s2 rc=0 wall_s=62
+[2026-12-03T05:55:30Z] phase eval-base done
+Job started with ID: 6b110454219d723235d5f4de
+View at: https://huggingface.co/jobs/doraking/6b110454219d723235d5f4de
+[2026-12-03T05:55:54Z] train seed 0 adapter: /mnt/pp/checkpoints/main-sft-seed0/checkpoint-42
+[2026-12-03T05:55:55Z] start test-sft-t0-s0
+[2026-12-03T05:59:25Z] end test-sft-t0-s0 rc=0 wall_s=210
+[2026-12-03T05:59:26Z] start test-sft-t0-s1
+[2026-12-03T06:02:11Z] end test-sft-t0-s1 rc=0 wall_s=165
+[2026-12-03T06:02:11Z] start test-sft-t0-s2
+[2026-12-03T06:05:26Z] end test-sft-t0-s2 rc=0 wall_s=195
+[2026-12-03T06:05:27Z] train seed 1 adapter: /mnt/pp/checkpoints/main-sft-seed1/checkpoint-42
+[2026-12-03T06:05:27Z] start test-sft-t1-s0
+[2026-12-03T06:08:26Z] end test-sft-t1-s0 rc=0 wall_s=179
+[2026-12-03T06:08:27Z] start test-sft-t1-s1
+[2026-12-03T06:10:29Z] end test-sft-t1-s1 rc=0 wall_s=122
+[2026-12-03T06:10:30Z] start test-sft-t1-s2
+[2026-12-03T06:12:46Z] end test-sft-t1-s2 rc=0 wall_s=136
+[2026-12-03T06:12:47Z] train seed 2 adapter: /mnt/pp/checkpoints/main-sft-seed2/checkpoint-42
+[2026-12-03T06:12:47Z] start test-sft-t2-s0
+[2026-12-03T06:16:07Z] end test-sft-t2-s0 rc=0 wall_s=200
+[2026-12-03T06:16:07Z] start test-sft-t2-s1
+[2026-12-03T06:18:48Z] end test-sft-t2-s1 rc=0 wall_s=161
+[2026-12-03T06:18:48Z] start test-sft-t2-s2
+[2026-12-03T06:21:32Z] end test-sft-t2-s2 rc=0 wall_s=164
+[2026-12-03T06:21:32Z] phase eval-sft done
+Sync plan: hf://buckets/doraking/precisionpatch-runs/runs/main-001 -> simulation/runs/main-001
+  Uploads: 0
+  Downloads: 59
+  Deletes: 0
+  Skips: 0
+Syncing...
+Sync completed.
+results in simulation/runs/main-001

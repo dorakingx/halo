@@ -1,0 +1,7 @@
+.venv/
+data/external/
+runs/**/raw/
+*.pyc
+__pycache__/
+.pytest_cache/
+runs/_cohort_cache/

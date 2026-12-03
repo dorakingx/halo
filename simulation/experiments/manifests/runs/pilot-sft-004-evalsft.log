@@ -1,0 +1,30 @@
+Sync plan: /var/folders/wg/yck688tn1pn8cvxftb4_x19r0000gn/T/tmp.rYIbOqS1oo/simulation -> hf://buckets/doraking/precisionpatch-runs/code/pilot-sft-004/simulation
+  Uploads: 3
+  Downloads: 0
+  Deletes: 0
+  Skips: 59
+Syncing...
+Sync completed.
+'peer closed connection without sending complete message body (incomplete chunked read)' thrown while requesting jobs /logs for job_id='6b10ecf72568543f63de93d6'
+Retrying in 1s [Retry 1/5].
+Job started with ID: 6b10ecf72568543f63de93d6
+View at: https://huggingface.co/jobs/doraking/6b10ecf72568543f63de93d6
+[2026-12-03T04:16:21Z] adapter: /mnt/pp/checkpoints/pp-sft-teacher_v1-seed0/checkpoint-42
+[2026-12-03T04:16:22Z] start sft-zero-s0
+[2026-12-03T04:17:39Z] end sft-zero-s0 rc=0 wall_s=77
+[2026-12-03T04:17:39Z] start sft-zero-s1
+[2026-12-03T04:18:45Z] end sft-zero-s1 rc=0 wall_s=66
+[2026-12-03T04:18:45Z] start sft-zero-s2
+[2026-12-03T04:20:01Z] end sft-zero-s2 rc=0 wall_s=76
+[2026-12-03T04:20:02Z] phase eval-sft done
+[2026-12-03T04:18:45Z] start sft-zero-s2
+[2026-12-03T04:20:01Z] end sft-zero-s2 rc=0 wall_s=76
+[2026-12-03T04:20:02Z] phase eval-sft done
+Sync plan: hf://buckets/doraking/precisionpatch-runs/runs/pilot-sft-004 -> simulation/runs/pilot-sft-004
+  Uploads: 0
+  Downloads: 12
+  Deletes: 0
+  Skips: 16
+Syncing...
+Sync completed.
+results in simulation/runs/pilot-sft-004

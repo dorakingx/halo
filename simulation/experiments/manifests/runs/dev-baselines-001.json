@@ -1,0 +1,41 @@
+{
+  "run_id": "dev-baselines-001",
+  "started": "2026-12-03T04:20:30.309597+00:00",
+  "tier": "useful",
+  "note": "rule beam + guard-fixed Herbie on the 10 pool-v1 dev tasks (same cohorts as eval_model.py), for comparison with pilot-sft-004",
+  "git_commit": "6f48ba19823c6c95b23c419ecdd8b268947b2900",
+  "git_branch": "work",
+  "dirty_tree": true,
+  "command": [
+    ".venv/bin/python",
+    "scripts/pilot.py",
+    "--run-id",
+    "dev-baselines-001",
+    "--pool",
+    "data/pool_v1_proposal.json",
+    "--task-ids",
+    "fpb-bb1a242316,fpb-cfd1acd3ac,fpb-b8eca9b2a4,fpb-b150358100,fpb-8c63e06071,fpb-eb106dc0d5,fpb-a20aedce38,fpb-c721a10266,fpb-dd097904ff,fpb-21c90385b3",
+    "--splits",
+    "dev",
+    "--methods",
+    "original,rules,herbie"
+  ],
+  "cwd": "simulation/ (redacted absolute path)",
+  "config": "configs/protocol_v0.yaml",
+  "config_sha256": "99a52489d41eda35c50df3f9825bb38ea87f79b8a9f170a5344d7b85c53f33a5",
+  "seed": "0",
+  "python": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "redacted",
+  "exit_status": 0,
+  "stopping_reason": "completed",
+  "runtime_seconds": 58.121,
+  "finished": "2026-12-03T04:21:28.548307+00:00",
+  "log": "experiments/manifests/runs/dev-baselines-001.log",
+  "included_in_analysis": null,
+  "exclusion_reason": null,
+  "exclusion_rule_predeclared": null,
+  "redactions": [
+    "cwd and hostname redacted before commit (local machine details); everything else as recorded"
+  ]
+}

@@ -1,0 +1,36 @@
+Sync plan: /var/folders/wg/yck688tn1pn8cvxftb4_x19r0000gn/T/tmp.JUtBaKtW6T/simulation -> hf://buckets/doraking/precisionpatch-runs/code/pilot-sft-004/simulation
+  Uploads: 62
+  Downloads: 0
+  Deletes: 0
+  Skips: 0
+Syncing...
+Sync completed.
+Job started with ID: 6b10ea74219d723235d5b95e
+View at: https://huggingface.co/jobs/doraking/6b10ea74219d723235d5b95e
+[2026-12-03T04:05:36Z] start sft
+[2026-12-03T04:08:01Z] end sft rc=0 wall_s=145
+[2026-12-03T04:08:02Z] phase sft done
+[2026-12-03T04:05:36Z] start sft
+Job started with ID: 6b10eb27219d723235d5ba85
+View at: https://huggingface.co/jobs/doraking/6b10eb27219d723235d5ba85
+[2026-12-03T04:08:37Z] start base-zero-s0
+[2026-12-03T04:09:58Z] end base-zero-s0 rc=0 wall_s=81
+[2026-12-03T04:09:58Z] start base-zero-s1
+[2026-12-03T04:10:50Z] end base-zero-s1 rc=0 wall_s=52
+[2026-12-03T04:10:51Z] start base-zero-s2
+[2026-12-03T04:11:35Z] end base-zero-s2 rc=0 wall_s=44
+[2026-12-03T04:11:35Z] start base-fewshot-s0
+[2026-12-03T04:13:46Z] end base-fewshot-s0 rc=0 wall_s=131
+[2026-12-03T04:13:47Z] no adapter at /mnt/pp/checkpoints/pp-sft-teacher_v1-seed0: SFT evaluations skipped
+[2026-12-03T04:13:47Z] phase eval done
+[2026-12-03T04:13:46Z] end base-fewshot-s0 rc=0 wall_s=131
+[2026-12-03T04:13:47Z] no adapter at /mnt/pp/checkpoints/pp-sft-teacher_v1-seed0: SFT evaluations skipped
+[2026-12-03T04:13:47Z] phase eval done
+Sync plan: hf://buckets/doraking/precisionpatch-runs/runs/pilot-sft-004 -> simulation/runs/pilot-sft-004
+  Uploads: 0
+  Downloads: 18
+  Deletes: 0
+  Skips: 0
+Syncing...
+Sync completed.
+results in simulation/runs/pilot-sft-004

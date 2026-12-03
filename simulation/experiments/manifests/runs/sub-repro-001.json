@@ -1,0 +1,29 @@
+{
+  "run_id": "sub-repro-001",
+  "started": "2026-12-03T08:00:52.654586+00:00",
+  "tier": "decisive",
+  "note": "PP-SUB-01 = A: reproduction check of branch precisionpatch (5ce2b587). HF Jobs 1x H200 job 6b111f99 ran the manifest eval command from a clean git-archive export in halo:hopper-1.3.0: adapter 0.130, base 0.000 (sampling seed 0), per task identical to main-001 t0-s0 / base-zero-s0. This record is the local comparison of the synced outputs.",
+  "git_commit": "4fdc72e4b42c7a5ce182cd54de0d64562ebc68da",
+  "git_branch": "work",
+  "dirty_tree": true,
+  "command": [
+    "python3",
+    "-c",
+    "\nimport json\nfor new, old in (('sft-s0','../main-001/test-sft-t0-s0'),('base-s0','../main-001/test-base-zero-s0')):\n    a=json.load(open(f'runs/sub-repro-001/{new}.json')); b=json.load(open(f'runs/sub-repro-001/{old}.json'))\n    same={r['task_id']:r['k'] ['effective'] for r in a['tasks']}=={r['task_id']:r['k']['effective'] for r in b['tasks']}\n    print(new, a['adapter'], round(a['effective_rate_k'],3), 'minutes', round(a['seconds']['total']/60,1), 'identical to main-001:', same)\n    assert same\n"
+  ],
+  "cwd": "/Users/<redacted>/Developer/Sim/precisionpatch/simulation",
+  "config": null,
+  "config_sha256": null,
+  "seed": "0",
+  "python": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "MacBook-Pro-M2.local",
+  "exit_status": 0,
+  "stopping_reason": "completed",
+  "runtime_seconds": 0.035,
+  "finished": "2026-12-03T08:00:52.807368+00:00",
+  "log": "experiments/manifests/runs/sub-repro-001.log",
+  "included_in_analysis": null,
+  "exclusion_reason": null,
+  "exclusion_rule_predeclared": null
+}

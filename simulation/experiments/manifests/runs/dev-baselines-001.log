@@ -1,0 +1,40 @@
+== fpb-bb1a242316 NMSE problem 3.3.7 | (+ (- (exp x) c0) (exp (- x))) | orig audit mean 25.37
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=25.37
+   rules    gen     0.0s  cands 3  status {'certified': 3, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=25.37
+   herbie   gen     4.4s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=25.37
+== fpb-cfd1acd3ac NMSE example 3.7 | (- (exp x) c0) | orig audit mean 27.29
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=27.29
+   rules    gen     0.0s  cands 2  status {'certified': 2, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=True audit_mean=0.00
+   herbie   gen     2.9s  cands 1  status {'certified': 1, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=True audit_mean=0.00
+== fpb-b8eca9b2a4 Graphics.Rendering.Chart.Plot.Vectors:re | (+ x (* (- c0 x) (- c0 y))) | orig audit mean 19.15
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=19.15
+   rules    gen     0.0s  cands 8  status {'certified': 8, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=19.15
+   herbie   gen     3.8s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=19.15
+== fpb-b150358100 Graphics.Rendering.Chart.Plot.Pie:render | (- (+ x y) x) | orig audit mean 27.74
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=27.74
+   rules    gen     0.0s  cands 2  status {'certified': 2, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=True audit_mean=0.00
+   herbie   gen     2.8s  cands 1  status {'certified': 1, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=True audit_mean=0.00
+== fpb-8c63e06071 Statistics.Distribution.Beta:$cvariance  | (/ (* x y) (* (* z z) (+ z c0))) | orig audit mean 4.79
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=4.79
+   rules    gen     0.0s  cands 2  status {'certified': 2, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=4.79
+   herbie   gen     4.3s  cands 1  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 1, 'not_parsed': 0}  sel_k eff=False audit_mean=4.79
+== fpb-eb106dc0d5 Statistics.Distribution.CauchyLorentz:$c | (/ (/ c0 x) (* y (+ c0 (* z z)))) | orig audit mean 6.19
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=6.19
+   rules    gen     0.0s  cands 7  status {'certified': 7, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=6.19
+   herbie   gen     5.9s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=6.19
+== fpb-a20aedce38 Hyperbolic sine | (/ (- (exp x) (exp (- x))) c0) | orig audit mean 53.43
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=53.43
+   rules    gen     0.2s  cands 8  status {'certified': 8, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=53.43
+   herbie   gen     3.8s  cands 1  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 1, 'not_parsed': 0}  sel_k eff=False audit_mean=53.43
+== fpb-c721a10266 Hyperbolic tangent | (/ (- (exp x) (exp (- x))) (+ (exp x) (exp (- x)))) | orig audit mean 53.40
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=53.40
+   rules    gen     2.8s  cands 8  status {'certified': 8, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=53.40
+   herbie   gen     3.9s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=53.40
+== fpb-dd097904ff ENA, Section 1.4, Mentioned, B | (/ c0 (- c1 (* x x))) | orig audit mean 7.28
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=7.28
+   rules    gen     0.0s  cands 1  status {'certified': 1, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=7.28
+   herbie   gen     4.2s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=7.28
+== fpb-21c90385b3 Toniolo and Linder, Equation (7) | (/ (* (sqrt c0) t) (sqrt (- (* (/ (+ x c1) (- x c1)) (+ (* l l) (* c0  | orig audit mean 26.18
+   original gen     0.0s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=26.18
+   rules    gen     0.2s  cands 8  status {'certified': 8, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=26.18
+   herbie   gen     5.7s  cands 0  status {'certified': 0, 'numerically_checked': 0, 'unresolved': 0, 'rejected': 0, 'unchanged': 0, 'not_parsed': 0}  sel_k eff=False audit_mean=26.18

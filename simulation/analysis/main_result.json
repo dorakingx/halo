@@ -1,0 +1,593 @@
+{
+ "n_runs": {
+  "base": 3,
+  "fewshot": 3,
+  "sft": 9
+ },
+ "contrasts": {
+  "sft_minus_base_k": {
+   "point": 0.11316872427983539,
+   "ci95": [
+    0.02898550724637681,
+    0.21794871794871795
+   ],
+   "verdict": "positive",
+   "n_tasks": 54,
+   "n_groups": 40
+  },
+  "sft_minus_fewshot_k": {
+   "point": 0.09465020576131687,
+   "ci95": [
+    -0.0016835016835016843,
+    0.20576131687242796
+   ],
+   "verdict": "null (interval contains 0)",
+   "n_tasks": 54,
+   "n_groups": 40
+  },
+  "sft_minus_base_k1": {
+   "point": 0.09259259259259259,
+   "ci95": [
+    0.01694915254237288,
+    0.1956521739130435
+   ],
+   "verdict": "positive",
+   "n_tasks": 54,
+   "n_groups": 40
+  },
+  "sft_minus_fewshot_k1": {
+   "point": 0.07407407407407407,
+   "ci95": [
+    -0.02040816326530612,
+    0.18181818181818182
+   ],
+   "verdict": "null (interval contains 0)",
+   "n_tasks": 54,
+   "n_groups": 40
+  },
+  "sft_minus_rules_k": {
+   "point": -0.053497942386831275,
+   "ci95": [
+    -0.16666666666666669,
+    0.05138888888888889
+   ],
+   "verdict": "null (interval contains 0)",
+   "n_tasks": 54,
+   "n_groups": 40
+  },
+  "sft_minus_herbie_k": {
+   "point": 0.03909465020576132,
+   "ci95": [
+    -0.0392156862745098,
+    0.12820512820512822
+   ],
+   "verdict": "null (interval contains 0)",
+   "n_tasks": 54,
+   "n_groups": 40
+  }
+ },
+ "rates": {
+  "k": {
+   "base": 0.0,
+   "sft": 0.11316872427983539,
+   "fewshot": 0.018518518518518517,
+   "rules": 0.16666666666666666,
+   "herbie": 0.07407407407407407
+  },
+  "k1": {
+   "base": 0.0,
+   "sft": 0.09259259259259259,
+   "fewshot": 0.018518518518518517
+  }
+ },
+ "diagnostics": {
+  "base": {
+   "parse_valid_rate": 0.5794753086419753,
+   "certified_rate": 0.0,
+   "numcheck_improved": 0.0
+  },
+  "fewshot": {
+   "parse_valid_rate": 0.9513888888888888,
+   "certified_rate": 0.020833333333333332,
+   "numcheck_improved": 0.018518518518518517
+  },
+  "sft": {
+   "parse_valid_rate": 0.970164609053498,
+   "certified_rate": 0.10699588477366255,
+   "numcheck_improved": 0.16872427983539096
+  }
+ },
+ "per_training_seed": {
+  "t0": 0.12962962962962962,
+  "t1": 0.10493827160493828,
+  "t2": 0.10493827160493828
+ },
+ "per_task": [
+  {
+   "task_id": "fpb-023d1f2724",
+   "group": "g-65ecf1c3",
+   "body": "(exp (+ (log a) (log b)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 1.0,
+   "herbie": 1.0
+  },
+  {
+   "task_id": "fpb-050a469732",
+   "group": "g-1c484b98",
+   "body": "(sqrt (+ (* x x) (+ (* y y) (* z z))))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-110adcc954",
+   "group": "g-9acfdb4a",
+   "body": "(/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c0 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-16ec2a837a",
+   "group": "g-038ba8e1",
+   "body": "(- (sqrt (+ x c0)) (sqrt x))",
+   "base": 0.0,
+   "sft": 1.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-321979b57d",
+   "group": "g-1c484b98",
+   "body": "(sqrt (+ (+ (* x x) (* y y)) (* z z)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-3459eea0e7",
+   "group": "g-b6db8865",
+   "body": "(sqrt (/ (+ (+ (* x x) (* y y)) (* z z)) c0))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-3bac1014c3",
+   "group": "g-28759107",
+   "body": "(log (+ c0 (exp x)))",
+   "base": 0.0,
+   "sft": 1.0,
+   "rules": 1.0,
+   "herbie": 1.0
+  },
+  {
+   "task_id": "fpb-453286c4fb",
+   "group": "g-7119ee9e",
+   "body": "(log (/ (- c0 eps) (+ c0 eps)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-457bd2d4b1",
+   "group": "g-13ce9f95",
+   "body": "(- (/ c0 (+ c1 (exp (* c2 x)))) c1)",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-46ebdd5a19",
+   "group": "g-72bc1dcf",
+   "body": "(- (/ x (+ x c0)) (/ (+ x c0) (- x c0)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-4715ca4ee9",
+   "group": "g-51e8bd9a",
+   "body": "(* (/ c0 c1) (log (/ (+ c0 x) (- c0 x))))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-524a49cd1d",
+   "group": "g-ba7ee40b",
+   "body": "(/ (* (- t1) v) (* (+ t1 u) (+ t1 u)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-57989a2040",
+   "group": "g-8263aee2",
+   "body": "(* x (log (/ x y)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-57a7ea3ccb",
+   "group": "g-9acfdb4a",
+   "body": "(/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c0 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-58b12764fd",
+   "group": "g-9acfdb4a",
+   "body": "(/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c1 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-5a9b75c819",
+   "group": "g-c534299d",
+   "body": "(* c0 (sqrt (+ (+ (* x y) (* x z)) (* y z))))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-5e0b079466",
+   "group": "g-5ec6cb32",
+   "body": "(/ (/ (* (* i i) (* i i)) (* (* c0 i) (* c0 i))) (- (* (* c0 i) (* c0 i)) c1))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-63f48a5883",
+   "group": "g-9acfdb4a",
+   "body": "(/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c1 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-649be58088",
+   "group": "g-7d97971a",
+   "body": "(/ (- (- b) (sqrt (- (* b b) (* c0 (* a c))))) (* c1 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-66060df9dc",
+   "group": "g-484f4505",
+   "body": "(if (>= b c1) (/ (- (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c2 a)) (/ (* c2 c) (+ (- b) (sqrt (- (* b b) (* (* c0 a) c))))))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-6a8d4fd008",
+   "group": "g-038ba8e1",
+   "body": "(- (sqrt (+ x c0)) (sqrt x))",
+   "base": 0.0,
+   "sft": 1.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-6ec641824f",
+   "group": "g-bb1fbfad",
+   "body": "(- (/ c0 (+ x c0)) (/ c0 (- x c0)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 1.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-6feb7f4de7",
+   "group": "g-038ba8e1",
+   "body": "(- (sqrt (+ x c0)) (sqrt x))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-72de3acc5f",
+   "group": "g-8f5c64b5",
+   "body": "(sqrt (/ (- (exp (* c0 x)) c1) (- (exp x) c1)))",
+   "base": 0.0,
+   "sft": 0.4444444444444444,
+   "rules": 1.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-7314ef8dc6",
+   "group": "g-93ed78c5",
+   "body": "(/ (+ (/ (/ (* (+ alpha beta) (- beta alpha)) (+ (+ alpha beta) (* c0 i))) (+ (+ (+ alpha beta) (* c0 i)) c1)) c2) c1)",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-7d4b4ef224",
+   "group": "g-ea32a670",
+   "body": "(sqrt (* mu p))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-7fe7ca3c17",
+   "group": "g-5d7baf7f",
+   "body": "(- (/ c0 (+ x c0)) (/ c0 x))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-808157b0bc",
+   "group": "g-052c7909",
+   "body": "(- (exp (* a x)) c0)",
+   "base": 0.0,
+   "sft": 1.0,
+   "rules": 1.0,
+   "herbie": 1.0
+  },
+  {
+   "task_id": "fpb-87751d7f6e",
+   "group": "g-bd65fbaf",
+   "body": "(* x (sqrt (- (* y y) (* z z))))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-8d5dbfe476",
+   "group": "g-ebf5a370",
+   "body": "(- (* (+ x c0) (+ x c0)) c0)",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-9568a96a5b",
+   "group": "g-d412c79d",
+   "body": "(log (/ (+ c0 x) (- c0 x)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-9c827bea18",
+   "group": "g-e7d7e795",
+   "body": "(sqrt (+ (* x x) (* x x)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 1.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-a0651ae77e",
+   "group": "g-be7eb068",
+   "body": "(/ x (* y c0))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-a7e99f99ce",
+   "group": "g-be7eb068",
+   "body": "(/ x (* y c0))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-aa0f08abd2",
+   "group": "g-5c150a7d",
+   "body": "(/ (* x y) z)",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-ae9ccebf12",
+   "group": "g-6e94ef60",
+   "body": "(- (- (* (+ n c0) (log (+ n c0))) (* n (log n))) c0)",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-aeaf10c611",
+   "group": "g-f847ad3f",
+   "body": "(+ x (/ (* y y) z))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-b311181f1e",
+   "group": "g-30850eee",
+   "body": "(fabs (- (/ (+ x c0) y) (* (/ x y) z)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-b6d6204854",
+   "group": "g-8263aee2",
+   "body": "(* (* x c0) (log (- c0 (/ y x))))",
+   "base": 0.0,
+   "sft": 0.6666666666666666,
+   "rules": 1.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-bb7fe9c27e",
+   "group": "g-5deb53a1",
+   "body": "(/ (- (* (+ c0 (/ c0 eps)) (exp (- (* (- c0 eps) x)))) (* (- (/ c0 eps) c0) (exp (- (* (+ c0 eps) x))))) c1)",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-c3ecae7940",
+   "group": "g-9acfdb4a",
+   "body": "(/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c0 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-c748b8e921",
+   "group": "g-87cd4564",
+   "body": "(- (/ x x) (* (/ c0 x) (sqrt (* x x))))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 1.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-cff719efb4",
+   "group": "g-1e02694a",
+   "body": "(if (>= b c1) (/ (* c2 c) (- (- b) (sqrt (- (* b b) (* (* c0 a) c))))) (/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c2 a)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-d1409474f6",
+   "group": "g-31bc0fac",
+   "body": "(* c0 (* ArB (log (/ (- c1 U) (+ c1 U)))))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-d2cc1d114e",
+   "group": "g-2d6f543a",
+   "body": "(log (+ x (sqrt (+ (* x x) c0))))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-d8a3d48799",
+   "group": "g-9acfdb4a",
+   "body": "(/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c0 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-d8a5694802",
+   "group": "g-1bf70713",
+   "body": "(/ (+ (/ (- beta alpha) (+ (+ alpha beta) c0)) c1) c0)",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-dabe7e7de6",
+   "group": "g-511f2e19",
+   "body": "(log (+ c0 x))",
+   "base": 0.0,
+   "sft": 1.0,
+   "rules": 1.0,
+   "herbie": 1.0
+  },
+  {
+   "task_id": "fpb-ddb75b1fcf",
+   "group": "g-6e94ef60",
+   "body": "(- (- (* (+ N c0) (log (+ N c0))) (* N (log N))) c0)",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-df1a34bfed",
+   "group": "g-9acfdb4a",
+   "body": "(/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c1 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-eb7fffc64d",
+   "group": "g-ee93dca9",
+   "body": "(sqrt (- (* a a) (* b b)))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-ed22afab19",
+   "group": "g-bd65fbaf",
+   "body": "(/ (- (+ (* x x) (* y y)) (* z z)) (* y c0))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-f57f145cbd",
+   "group": "g-9acfdb4a",
+   "body": "(/ (+ (- b) (sqrt (- (* b b) (* (* c0 a) c)))) (* c1 a))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  },
+  {
+   "task_id": "fpb-fdf7ea4b94",
+   "group": "g-8f614abe",
+   "body": "(- (* (* (* a a) b) b))",
+   "base": 0.0,
+   "sft": 0.0,
+   "rules": 0.0,
+   "herbie": 0.0
+  }
+ ]
+}

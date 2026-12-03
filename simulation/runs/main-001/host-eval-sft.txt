@@ -1,0 +1,5 @@
+phase: eval-sft
+started_utc: 2026-12-03T05:55:54Z
+gpu: NVIDIA H200, 143771 MiB, 595.112.13
+cpus: 192
+finished_utc: 2026-12-03T06:21:32Z

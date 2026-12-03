@@ -1,0 +1,43 @@
+{
+  "run_id": "pilot-rules-herbie-004",
+  "started": "2026-12-02T09:01:55.296595+00:00",
+  "tier": "smoke",
+  "note": "verifier 0.4 (AC normal form, division rules) on the same 12 pinned train/dev tasks; clean commit",
+  "git_commit": "a0b6dd278ef3df2aab63ebf5f2908e2af4aea068",
+  "git_branch": "work",
+  "dirty_tree": false,
+  "command": [
+    ".venv/bin/python",
+    "scripts/pilot.py",
+    "--run-id",
+    "pilot-rules-herbie-004",
+    "--pool",
+    "data/pool_v0.json",
+    "--n-tasks",
+    "12",
+    "--splits",
+    "train,dev",
+    "--min-headroom",
+    "1.0",
+    "--methods",
+    "original,rules,herbie"
+  ],
+  "cwd": "simulation/ (redacted absolute path)",
+  "config": "configs/protocol_v0.yaml",
+  "config_sha256": "99a52489d41eda35c50df3f9825bb38ea87f79b8a9f170a5344d7b85c53f33a5",
+  "seed": "0",
+  "python": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "redacted",
+  "exit_status": 0,
+  "stopping_reason": "completed",
+  "runtime_seconds": 59.063,
+  "finished": "2026-12-02T09:02:54.512229+00:00",
+  "log": "experiments/manifests/runs/pilot-rules-herbie-004.log",
+  "included_in_analysis": null,
+  "exclusion_reason": null,
+  "exclusion_rule_predeclared": null,
+  "redactions": [
+    "cwd and hostname redacted before commit (local machine details); everything else as recorded"
+  ]
+}

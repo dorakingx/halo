@@ -1,0 +1,32 @@
+{
+  "run_id": "main-001",
+  "started": "2026-12-03T05:35:23.144967+00:00",
+  "tier": "decisive",
+  "note": "PP-MAIN-01 = A: HF Jobs 1x H200, Halo hopper-1.3.0. SFT train seeds 0,1,2 on teacher_v1; test (54 tasks, 40 groups): Base / few-shot Base x 3 sampling seeds, SFT 3 train x 3 sampling seeds, k=8 (k=1 derived). Pre-registered analysis analysis/main_analysis.py (commit 42cc1859).",
+  "git_commit": "42cc1859dad9228c51749fe9cfb690e4ae17ee1d",
+  "git_branch": "work",
+  "dirty_tree": false,
+  "command": [
+    "bash",
+    "-c",
+    "cd .. && bash simulation/infra/hfjobs_main.sh main-001"
+  ],
+  "cwd": "simulation/ (redacted absolute path)",
+  "config": "simulation/configs/sft_qwen3_4b_lora_teacher_v1.yaml",
+  "config_sha256": null,
+  "seed": "0",
+  "python": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "redacted",
+  "exit_status": 0,
+  "stopping_reason": "completed",
+  "runtime_seconds": 2798.696,
+  "finished": "2026-12-03T06:22:01.932082+00:00",
+  "log": "experiments/manifests/runs/main-001.log",
+  "included_in_analysis": null,
+  "exclusion_reason": null,
+  "exclusion_rule_predeclared": null,
+  "redactions": [
+    "cwd and hostname redacted before commit (local machine details); everything else as recorded"
+  ]
+}

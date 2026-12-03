@@ -1,0 +1,32 @@
+{
+  "run_id": "pilot-sft-004-evalsft",
+  "started": "2026-12-03T04:15:45.790666+00:00",
+  "tier": "useful",
+  "note": "SFT evaluations for pilot-sft-004 (adapter at checkpoint-42; 004's eval job skipped them because Halo saves under checkpoint-N). HF Jobs 1x H200, dev k=8 x 3 sampling seeds",
+  "git_commit": "6f48ba19823c6c95b23c419ecdd8b268947b2900",
+  "git_branch": "work",
+  "dirty_tree": false,
+  "command": [
+    "bash",
+    "-c",
+    "cd .. && bash simulation/infra/hfjobs_pilot.sh pilot-sft-004 eval-sft"
+  ],
+  "cwd": "simulation/ (redacted absolute path)",
+  "config": "simulation/configs/sft_qwen3_4b_lora_teacher_v1.yaml",
+  "config_sha256": null,
+  "seed": "0",
+  "python": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "redacted",
+  "exit_status": 0,
+  "stopping_reason": "completed",
+  "runtime_seconds": 266.708,
+  "finished": "2026-12-03T04:20:12.585672+00:00",
+  "log": "experiments/manifests/runs/pilot-sft-004-evalsft.log",
+  "included_in_analysis": null,
+  "exclusion_reason": null,
+  "exclusion_rule_predeclared": null,
+  "redactions": [
+    "cwd and hostname redacted before commit (local machine details); everything else as recorded"
+  ]
+}

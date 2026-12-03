@@ -1,0 +1,5 @@
+phase: sft-1
+started_utc: 2026-12-03T05:38:27Z
+gpu: NVIDIA H200, 143771 MiB, 595.112.07
+cpus: 192
+finished_utc: 2026-12-03T05:40:37Z

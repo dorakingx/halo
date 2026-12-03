@@ -1,0 +1,1 @@
+{"status": "pass", "evidence": {"en": "AI reviewer (separate agent, read-only): 16 findings; all high and low fixed, M3 secondary cohort and an fma-free Herbie platform still open; 77 tests pass after the fixes. Not a human check.", "ja": "AIレビュー（別エージェント・読み取りのみ）：16件。高・低はすべて修正、M3 の副コホートと fma なしの Herbie は未対応。修正後の検査77件合格。人による確認ではない。"}}

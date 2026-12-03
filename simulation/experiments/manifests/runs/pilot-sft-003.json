@@ -1,0 +1,32 @@
+{
+  "run_id": "pilot-sft-003",
+  "started": "2026-12-03T04:04:15.655934+00:00",
+  "tier": "useful",
+  "note": "retry after launcher fixes (001: wrong cwd; 002: whoami JSON key); no GPU used by those. HF Jobs 1x H200, Halo hopper-1.3.0: LoRA SFT seed 0 on teacher_v1, then dev Base/SFT k=8 x 3 seeds + few-shot Base; caps 45 min/job, <=2 GPU-h",
+  "git_commit": "129702750b87d5cf1133c6f89b8a10af27811d2d",
+  "git_branch": "work",
+  "dirty_tree": false,
+  "command": [
+    "bash",
+    "-c",
+    "cd .. && bash simulation/infra/hfjobs_pilot.sh pilot-sft-003 all"
+  ],
+  "cwd": "simulation/ (redacted absolute path)",
+  "config": "simulation/configs/sft_qwen3_4b_lora_teacher_v1.yaml",
+  "config_sha256": null,
+  "seed": "0",
+  "python": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "hostname": "redacted",
+  "exit_status": 0,
+  "stopping_reason": "completed",
+  "runtime_seconds": 23.869,
+  "finished": "2026-12-03T04:04:39.600024+00:00",
+  "log": "experiments/manifests/runs/pilot-sft-003.log",
+  "included_in_analysis": null,
+  "exclusion_reason": null,
+  "exclusion_rule_predeclared": null,
+  "redactions": [
+    "cwd and hostname redacted before commit (local machine details); everything else as recorded"
+  ]
+}

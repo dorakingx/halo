@@ -1,0 +1,7 @@
+phase: eval-sft
+started_utc: 2026-12-03T04:16:13Z
+halo_commit_in_image: n/a
+gpu: NVIDIA H200, 143771 MiB, 595.112.07
+cpus: 192
+torch 2.11.0+cu130 transformers 5.24.1 peft 0.22.0 mpmath 1.3.0
+finished_utc: 2026-12-03T04:20:01Z

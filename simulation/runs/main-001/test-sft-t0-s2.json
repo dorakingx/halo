@@ -1,0 +1,959 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "adapter": "/mnt/pp/checkpoints/main-sft-seed0/checkpoint-42",
+ "split": "test",
+ "k": 8,
+ "sampling_seed": 2,
+ "prompt_style": "zero",
+ "prompt_version": "pp-prompt-0.1",
+ "verifier_version": "pp-verifier-0.4",
+ "numeric": {
+  "backend": "mpmath",
+  "python_flint": null,
+  "mpmath": "1.3.0"
+ },
+ "pool_sha256_tasks": "a90803a198843aa5c09bdef38a1c2e9b07e15bfc5db5be4c11c5f902e00b20a8",
+ "n_tasks": 54,
+ "n_groups": 40,
+ "effective_rate_k": 0.12962962962962962,
+ "effective_rate_k1": 0.09259259259259259,
+ "parse_valid_rate": 0.9629629629629629,
+ "certified_rate": 0.10648148148148148,
+ "numcheck_improved_rate": 0.18518518518518517,
+ "seconds": {
+  "cohorts": 4.7,
+  "generation": 56.7,
+  "total": 192.9
+ },
+ "generated_tokens": 39792,
+ "device": "cuda",
+ "gpu": "NVIDIA H200",
+ "peak_vram_gb": 28.4,
+ "tasks": [
+  {
+   "task_id": "fpb-3bac1014c3",
+   "group": "g-28759107",
+   "orig_audit_mean": 1.8124685634187307,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(log1p (exp x))"
+    },
+    "audit_mean": 0.047607421875,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "k1": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(log1p (exp x))"
+    },
+    "audit_mean": 0.047607421875,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 1.0,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-16ec2a837a",
+   "group": "g-038ba8e1",
+   "orig_audit_mean": 30.76917504951978,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(/ c0 (+ (sqrt (+ x c0)) (sqrt x)))"
+    },
+    "audit_mean": 0.14402461242763814,
+    "audit_p95": 1.0,
+    "effective": true
+   },
+   "k1": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(/ c0 (+ (sqrt (+ x c0)) (sqrt x)))"
+    },
+    "audit_mean": 0.14402461242763814,
+    "audit_p95": 1.0,
+    "effective": true
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 1.0,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-ddb75b1fcf",
+   "group": "g-6e94ef60",
+   "orig_audit_mean": 22.59105817468185,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-453286c4fb",
+   "group": "g-7119ee9e",
+   "orig_audit_mean": 39.28833987762186,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-808157b0bc",
+   "group": "g-052c7909",
+   "orig_audit_mean": 22.236296369310804,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(expm1 (* a x))"
+    },
+    "audit_mean": 0.005859375,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "k1": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(expm1 (* a x))"
+    },
+    "audit_mean": 0.005859375,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.625,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-b311181f1e",
+   "group": "g-30850eee",
+   "orig_audit_mean": 2.727700621069297,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.875,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-c748b8e921",
+   "group": "g-87cd4564",
+   "orig_audit_mean": 21.86232090013629,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-66060df9dc",
+   "group": "g-484f4505",
+   "orig_audit_mean": 16.429699176271185,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.875,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-cff719efb4",
+   "group": "g-1e02694a",
+   "orig_audit_mean": 16.99594999172428,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.875,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-6a8d4fd008",
+   "group": "g-038ba8e1",
+   "orig_audit_mean": 48.88782108779213,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(/ c0 (+ (sqrt (+ x c0)) (sqrt x)))"
+    },
+    "audit_mean": 0.30107164917238677,
+    "audit_p95": 1.0,
+    "effective": true
+   },
+   "k1": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(/ c0 (+ (sqrt (+ x c0)) (sqrt x)))"
+    },
+    "audit_mean": 0.30107164917238677,
+    "audit_p95": 1.0,
+    "effective": true
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 1.0,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-7fe7ca3c17",
+   "group": "g-5d7baf7f",
+   "orig_audit_mean": 10.81730070401762,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.25,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-ae9ccebf12",
+   "group": "g-6e94ef60",
+   "orig_audit_mean": 59.73457424237691,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-72de3acc5f",
+   "group": "g-8f5c64b5",
+   "orig_audit_mean": 1.149425170427267,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(sqrt (/ (expm1 (* c0 x)) (expm1 x)))"
+    },
+    "audit_mean": 0.0205078125,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.375,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-aa0f08abd2",
+   "group": "g-5c150a7d",
+   "orig_audit_mean": 3.2034256293831835,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-a0651ae77e",
+   "group": "g-be7eb068",
+   "orig_audit_mean": 5.426272222572978,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-a7e99f99ce",
+   "group": "g-be7eb068",
+   "orig_audit_mean": 5.3886092603050955,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-6feb7f4de7",
+   "group": "g-038ba8e1",
+   "orig_audit_mean": 30.352514155241543,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-5a9b75c819",
+   "group": "g-c534299d",
+   "orig_audit_mean": 2.6493221952821306,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-ed22afab19",
+   "group": "g-bd65fbaf",
+   "orig_audit_mean": 3.4508984699452525,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-87751d7f6e",
+   "group": "g-bd65fbaf",
+   "orig_audit_mean": 7.650220951497119,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-aeaf10c611",
+   "group": "g-f847ad3f",
+   "orig_audit_mean": 0.9642721066589275,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-b6d6204854",
+   "group": "g-8263aee2",
+   "orig_audit_mean": 40.41547262131932,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(* (* x c0) (log1p (- (/ y x))))"
+    },
+    "audit_mean": 13.051330441207618,
+    "audit_p95": 61.25026877926488,
+    "effective": true
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.75,
+   "certified_rate": 0.125,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-57989a2040",
+   "group": "g-8263aee2",
+   "orig_audit_mean": 0.5715518064542093,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-3459eea0e7",
+   "group": "g-b6db8865",
+   "orig_audit_mean": 2.947154677470346,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-321979b57d",
+   "group": "g-1c484b98",
+   "orig_audit_mean": 2.5525599658726805,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-7d4b4ef224",
+   "group": "g-ea32a670",
+   "orig_audit_mean": 8.856837329040944,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-d8a5694802",
+   "group": "g-1bf70713",
+   "orig_audit_mean": 16.69662139044717,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-7314ef8dc6",
+   "group": "g-93ed78c5",
+   "orig_audit_mean": 5.844512609492817,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-5e0b079466",
+   "group": "g-5ec6cb32",
+   "orig_audit_mean": 19.59128675080984,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.875,
+   "certified_rate": 0.25,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-023d1f2724",
+   "group": "g-65ecf1c3",
+   "orig_audit_mean": 5.643653603351152,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-fdf7ea4b94",
+   "group": "g-8f614abe",
+   "orig_audit_mean": 22.040239829061306,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-d2cc1d114e",
+   "group": "g-2d6f543a",
+   "orig_audit_mean": 42.57244822896083,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-4715ca4ee9",
+   "group": "g-51e8bd9a",
+   "orig_audit_mean": 53.85458342745981,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-457bd2d4b1",
+   "group": "g-13ce9f95",
+   "orig_audit_mean": 20.284581189699878,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-f57f145cbd",
+   "group": "g-9acfdb4a",
+   "orig_audit_mean": 15.81071446331504,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-df1a34bfed",
+   "group": "g-9acfdb4a",
+   "orig_audit_mean": 31.647511685317937,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.625,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-58b12764fd",
+   "group": "g-9acfdb4a",
+   "orig_audit_mean": 46.23001761484163,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-63f48a5883",
+   "group": "g-9acfdb4a",
+   "orig_audit_mean": 53.721030831654105,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.875,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-57a7ea3ccb",
+   "group": "g-9acfdb4a",
+   "orig_audit_mean": 15.632009501916277,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-c3ecae7940",
+   "group": "g-9acfdb4a",
+   "orig_audit_mean": 32.306207151620804,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.75,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-d8a3d48799",
+   "group": "g-9acfdb4a",
+   "orig_audit_mean": 45.574361921731786,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.875,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-110adcc954",
+   "group": "g-9acfdb4a",
+   "orig_audit_mean": 53.83103582193594,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.75,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-6ec641824f",
+   "group": "g-bb1fbfad",
+   "orig_audit_mean": 8.768679401548347,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.125,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-46ebdd5a19",
+   "group": "g-72bc1dcf",
+   "orig_audit_mean": 30.96337992855885,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-649be58088",
+   "group": "g-7d97971a",
+   "orig_audit_mean": 22.29353259897134,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-dabe7e7de6",
+   "group": "g-511f2e19",
+   "orig_audit_mean": 32.00582410117146,
+   "k": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(log1p x)"
+    },
+    "audit_mean": 0.0,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "k1": {
+    "deployed": true,
+    "candidate": {
+     "b0": "(log1p x)"
+    },
+    "audit_mean": 0.0,
+    "audit_p95": 0.0,
+    "effective": true
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.875,
+   "numcheck_improved": true
+  },
+  {
+   "task_id": "fpb-bb7fe9c27e",
+   "group": "g-5deb53a1",
+   "orig_audit_mean": 25.682742678427918,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-9568a96a5b",
+   "group": "g-d412c79d",
+   "orig_audit_mean": 53.9281122313506,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-524a49cd1d",
+   "group": "g-ba7ee40b",
+   "orig_audit_mean": 6.568748814185993,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-d1409474f6",
+   "group": "g-31bc0fac",
+   "orig_audit_mean": 45.711662497654586,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.125,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-9c827bea18",
+   "group": "g-e7d7e795",
+   "orig_audit_mean": 19.79001946955658,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 0.875,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-050a469732",
+   "group": "g-1c484b98",
+   "orig_audit_mean": 2.6010606686085604,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-eb7fffc64d",
+   "group": "g-ee93dca9",
+   "orig_audit_mean": 7.896251998330361,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": false
+  },
+  {
+   "task_id": "fpb-8d5dbfe476",
+   "group": "g-ebf5a370",
+   "orig_audit_mean": 37.367057386536636,
+   "k": {
+    "deployed": false,
+    "effective": false
+   },
+   "k1": {
+    "deployed": false,
+    "effective": false
+   },
+   "parse_valid_rate": 1.0,
+   "certified_rate": 0.0,
+   "numcheck_improved": true
+  }
+ ]
+}

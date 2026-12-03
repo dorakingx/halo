@@ -1,0 +1,59 @@
+# PrecisionPatch pilot SFT (PP-DESIGN-01 option A): Qwen3-4B-Instruct-2507 LoRA on the train-split teacher set.
+# Derived from Halo's examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml; only the data, length, epochs and output change.
+# Launch inside the Halo image from /workspace (repo root):
+#   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py simulation/configs/sft_qwen3_4b_lora_teacher_v1.yaml
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+
+# --- Dataset (Halo SFT format: {"prompt": [system, user, assistant]}) ---
+dataset:
+- simulation/data/teacher_v1/train.jsonl
+conversation_field: prompt
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.03
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+seed: 0
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 2.0
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 16
+
+# --- Sequence Length & Packing ---
+max_length: 2048
+packing: true
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/pp-sft-teacher_v1-seed0
+eval_strategy: steps
+eval_steps: 50
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4

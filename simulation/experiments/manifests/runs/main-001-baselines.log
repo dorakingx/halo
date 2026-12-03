@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/<redacted>/Developer/Sim/precisionpatch/simulation/scripts/pilot.py", line 255, in <module>
+    main()
+  File "/Users/<redacted>/Developer/Sim/precisionpatch/simulation/scripts/pilot.py", line 77, in main
+    assert "test" not in splits, "the design-phase pilot never opens the test split"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: the design-phase pilot never opens the test split

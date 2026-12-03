@@ -1,0 +1,3255 @@
+[
+ {
+  "task_id": "fpb-0112873029",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.01171875
+ },
+ {
+  "task_id": "fpb-0144c1c04a",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.23828125
+ },
+ {
+  "task_id": "fpb-0275cb7f08",
+  "name": "Diagrams.Segment:$catParam from diagrams-lib-1.3.0.3, A",
+  "body": "(* (* (* x c0) x) y)",
+  "group": "g-03a21568",
+  "split": "train",
+  "cohort_s": 0.14160483400337398,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 4573,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 308,
+   "duplicate": 0
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 9.832090652685542,
+   "p95_b": 61.36160509059971,
+   "max_b": 61.848493135001036,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 28.888337430523684,
+    "extreme": 20.659534586636543,
+    "near_zero": 0.125,
+    "regular": 5.796770640864823
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 11.289429424735562,
+   "p95_b": 61.28782588210976,
+   "max_b": 61.9204700928498,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 30.040501961563162,
+    "extreme": 32.02354448576676,
+    "near_zero": 0.06869125976844201,
+    "regular": 5.636539538157228
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 4.417030140757561e-06,
+    "cpu_s": 5.999999999950489e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 11.289429424735562,
+      "p95_b": 61.28782588210976,
+      "max_b": 61.9204700928498,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 30.040501961563162,
+       "extreme": 32.02354448576676,
+       "near_zero": 0.06869125976844201,
+       "regular": 5.636539538157228
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 11.289429424735562,
+      "p95_b": 61.28782588210976,
+      "max_b": 61.9204700928498,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 30.040501961563162,
+       "extreme": 32.02354448576676,
+       "near_zero": 0.06869125976844201,
+       "regular": 5.636539538157228
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.0029816250316798687,
+    "cpu_s": 0.005251000000000006,
+    "cost": {
+     "wall_s": 0.0029589589685201645,
+     "cpu_s": 0.0029599999999999627,
+     "gpu_s": 0.0,
+     "evals": 4,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 3,
+    "status_counts": {
+     "certified": 3,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 3,
+    "select_k": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(* x (* (* c0 x) y))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "assoc-r@root",
+       "assoc-r@root",
+       "assoc-l@1"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.282016875927927,
+      "p95_b": 1.0,
+      "max_b": 64.0,
+      "nonfinite": 2,
+      "by_stratum": {
+       "boundary": 0.34798813476844204,
+       "extreme": 0.6466694091895471,
+       "near_zero": 0.11171242439165883,
+       "regular": 0.22995300781475364
+      }
+     },
+     "effective": false
+    },
+    "select_1": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(* x (* (* c0 x) y))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "assoc-r@root",
+       "assoc-r@root",
+       "assoc-l@1"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.282016875927927,
+      "p95_b": 1.0,
+      "max_b": 64.0,
+      "nonfinite": 2,
+      "by_stratum": {
+       "boundary": 0.34798813476844204,
+       "extreme": 0.6466694091895471,
+       "near_zero": 0.11171242439165883,
+       "regular": 0.22995300781475364
+      }
+     },
+     "effective": false
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(* (* x c0) (* x y))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.26187543861144447,
+      "p95_b": 1.0,
+      "max_b": 12.43306376512207,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.40267563476844204,
+       "extreme": 0.365898144536884,
+       "near_zero": 0.14312968074401972,
+       "regular": 0.236660009768442
+      }
+     },
+     "effective": true
+    }
+   },
+   "herbie": {
+    "generate_s": 3.5984617499634624,
+    "cpu_s": 0.02771699999999999,
+    "cost": {
+     "wall_s": 3.582723291940056,
+     "cpu_s": 3.181953,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "ok"
+     },
+     "n_forms": 1,
+     "raw_tail": "b-0275cb7f08-b0\"\n  :precision binary64\n  :pre (and (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           x)\n          (<=\n           x\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368))\n     (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           y)\n          (<=\n           y\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368)))\n  :spec (* (* (* x 3) x) y)\n  (* 3.0 (* (* y x) x)))\n",
+     "timeout_per_branch_s": 60.0,
+     "reference_series_audit": {
+      "n": 4096,
+      "mean_b": 0.26109876794025627,
+      "p95_b": 1.0,
+      "max_b": 12.43280285635187,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.38528254395798905,
+       "extreme": 0.356611254884221,
+       "near_zero": 0.15497317572185082,
+       "regular": 0.2383846337915978
+      }
+     },
+     "reference_series_effective_numeric": true
+    },
+    "n_candidates": 1,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 1,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 1,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 11.289429424735562,
+      "p95_b": 61.28782588210976,
+      "max_b": 61.9204700928498,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 30.040501961563162,
+       "extreme": 32.02354448576676,
+       "near_zero": 0.06869125976844201,
+       "regular": 5.636539538157228
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 11.289429424735562,
+      "p95_b": 61.28782588210976,
+      "max_b": 61.9204700928498,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 30.040501961563162,
+       "extreme": 32.02354448576676,
+       "near_zero": 0.06869125976844201,
+       "regular": 5.636539538157228
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-0a01526a99",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.01953125
+ },
+ {
+  "task_id": "fpb-116a8a523b",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.00390625
+ },
+ {
+  "task_id": "fpb-13496992d4",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.015625
+ },
+ {
+  "task_id": "fpb-1379388137",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.0
+ },
+ {
+  "task_id": "fpb-159995d50f",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.0625
+ },
+ {
+  "task_id": "fpb-1771556299",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.00390625
+ },
+ {
+  "task_id": "fpb-1cbce5b01a",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.0
+ },
+ {
+  "task_id": "fpb-1d4a8af589",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.24609375
+ },
+ {
+  "task_id": "fpb-1e616369d2",
+  "name": "spherical-fwd-x-from-b",
+  "body": "(* ml0 (log (/ (+ c0 b) (- c0 b))))",
+  "group": "g-2df4ddcc",
+  "split": "train",
+  "cohort_s": 0.38386783306486905,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 5958,
+   "overflow_ref": 2,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 0,
+   "duplicate": 0
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 46.56819864229623,
+   "p95_b": 62.79429700510016,
+   "max_b": 62.956879974840696,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 62.48527604545943,
+    "extreme": 59.801890776245145,
+    "near_zero": 24.632893383561854,
+    "regular": 45.12510578662068
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 46.17293577645159,
+   "p95_b": 62.813223377310756,
+   "max_b": 62.961054613010155,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 60.29212430843253,
+    "extreme": 60.71706447202292,
+    "near_zero": 20.620472359355958,
+    "regular": 45.550765014360266
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 5.709007382392883e-06,
+    "cpu_s": 1.4000000000180535e-05,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 46.17293577645159,
+      "p95_b": 62.813223377310756,
+      "max_b": 62.961054613010155,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 60.29212430843253,
+       "extreme": 60.71706447202292,
+       "near_zero": 20.620472359355958,
+       "regular": 45.550765014360266
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 46.17293577645159,
+      "p95_b": 62.813223377310756,
+      "max_b": 62.961054613010155,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 60.29212430843253,
+       "extreme": 60.71706447202292,
+       "near_zero": 20.620472359355958,
+       "regular": 45.550765014360266
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.004438207950443029,
+    "cpu_s": 0.006666000000000061,
+    "cost": {
+     "wall_s": 0.004412208101712167,
+     "cpu_s": 0.00441400000000014,
+     "gpu_s": 0.0,
+     "evals": 2,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 1,
+    "status_counts": {
+     "certified": 1,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 1,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 46.17293577645159,
+      "p95_b": 62.813223377310756,
+      "max_b": 62.961054613010155,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 60.29212430843253,
+       "extreme": 60.71706447202292,
+       "near_zero": 20.620472359355958,
+       "regular": 45.550765014360266
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 46.17293577645159,
+      "p95_b": 62.813223377310756,
+      "max_b": 62.961054613010155,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 60.29212430843253,
+       "extreme": 60.71706447202292,
+       "near_zero": 20.620472359355958,
+       "regular": 45.550765014360266
+      }
+     }
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(* ml0 (log (/ (+ c0 b) (+ c0 (- b)))))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 46.17293577645159,
+      "p95_b": 62.813223377310756,
+      "max_b": 62.961054613010155,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 60.29212430843253,
+       "extreme": 60.71706447202292,
+       "near_zero": 20.620472359355958,
+       "regular": 45.550765014360266
+      }
+     },
+     "effective": false
+    }
+   },
+   "herbie": {
+    "generate_s": 4.9884945419617,
+    "cpu_s": 0.005176999999999765,
+    "cost": {
+     "wall_s": 4.988015000009909,
+     "cpu_s": 3.873977,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "outside_contract:unsupported operator 'atanh'"
+     },
+     "n_forms": 1,
+     "raw_tail": "ecision binary64\n  :pre (and (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           b)\n          (<=\n           b\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368))\n     (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           ml0)\n          (<=\n           ml0\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368)))\n  :spec (* ml0 (log (/ (+ 1 b) (- 1 b))))\n  (* (+ ml0 ml0) (atanh b)))\n",
+     "timeout_per_branch_s": 60.0
+    },
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 46.17293577645159,
+      "p95_b": 62.813223377310756,
+      "max_b": 62.961054613010155,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 60.29212430843253,
+       "extreme": 60.71706447202292,
+       "near_zero": 20.620472359355958,
+       "regular": 45.550765014360266
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 46.17293577645159,
+      "p95_b": 62.813223377310756,
+      "max_b": 62.961054613010155,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 60.29212430843253,
+       "extreme": 60.71706447202292,
+       "near_zero": 20.620472359355958,
+       "regular": 45.550765014360266
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-245c1d391d",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.0
+ },
+ {
+  "task_id": "fpb-247b513a94",
+  "name": "Numeric.SpecFunctions:incompleteBetaApprox from math-functions-0.1.5.2, A",
+  "body": "(/ (* x y) (* (* (+ x y) (+ x y)) (+ (+ x y) c0)))",
+  "group": "g-00e244b4",
+  "split": "train",
+  "cohort_s": 0.12221079203300178,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 0,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 1915,
+   "duplicate": 0
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 7.77518596975864,
+   "p95_b": 60.3639445389972,
+   "max_b": 61.68430846167493,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.0,
+    "extreme": 0.0,
+    "near_zero": 20.871755147580842,
+    "regular": 8.265946522097655
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 8.901728750710655,
+   "p95_b": 60.64532471714394,
+   "max_b": 61.94341456183805,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.0,
+    "extreme": 0.0,
+    "near_zero": 20.29764700468297,
+    "regular": 10.183236600200456
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 4.875008016824722e-06,
+    "cpu_s": 5.999999999950489e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.901728750710655,
+      "p95_b": 60.64532471714394,
+      "max_b": 61.94341456183805,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "near_zero": 20.29764700468297,
+       "regular": 10.183236600200456
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.901728750710655,
+      "p95_b": 60.64532471714394,
+      "max_b": 61.94341456183805,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "near_zero": 20.29764700468297,
+       "regular": 10.183236600200456
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.05343820794951171,
+    "cpu_s": 0.06656499999999976,
+    "cost": {
+     "wall_s": 0.053386125015094876,
+     "cpu_s": 0.05327700000000046,
+     "gpu_s": 0.0,
+     "evals": 43,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 8,
+    "status_counts": {
+     "certified": 8,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 8,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.901728750710655,
+      "p95_b": 60.64532471714394,
+      "max_b": 61.94341456183805,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "near_zero": 20.29764700468297,
+       "regular": 10.183236600200456
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.901728750710655,
+      "p95_b": 60.64532471714394,
+      "max_b": 61.94341456183805,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "near_zero": 20.29764700468297,
+       "regular": 10.183236600200456
+      }
+     }
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (* x y) (* (+ (* (+ x y) x) (* (+ x y) y)) (+ (+ x y) c0)))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.900019766335655,
+      "p95_b": 60.64532471714394,
+      "max_b": 61.94341456183805,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "near_zero": 20.29764700468297,
+       "regular": 10.180502225200456
+      }
+     },
+     "effective": false
+    }
+   },
+   "herbie": {
+    "generate_s": 4.425521875033155,
+    "cpu_s": 0.025479999999999947,
+    "cost": {
+     "wall_s": 4.4052754159783944,
+     "cpu_s": 4.241351999999999,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "ok"
+     },
+     "n_forms": 1,
+     "raw_tail": "           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           x)\n          (<=\n           x\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368))\n     (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           y)\n          (<=\n           y\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368)))\n  :spec (/ (* x y) (* (* (+ x y) (+ x y)) (+ (+ x y) 1)))\n  (/ (* x y) (* (* (+ x y) (+ x y)) (+ (+ x y) 1.0))))\n",
+     "timeout_per_branch_s": 60.0,
+     "reference_series_audit": {
+      "n": 4096,
+      "mean_b": 8.901728750710655,
+      "p95_b": 60.64532471714394,
+      "max_b": 61.94341456183805,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "near_zero": 20.29764700468297,
+       "regular": 10.183236600200456
+      }
+     },
+     "reference_series_effective_numeric": false
+    },
+    "n_candidates": 1,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 1,
+     "not_parsed": 0
+    },
+    "parse_valid": 1,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.901728750710655,
+      "p95_b": 60.64532471714394,
+      "max_b": 61.94341456183805,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "near_zero": 20.29764700468297,
+       "regular": 10.183236600200456
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.901728750710655,
+      "p95_b": 60.64532471714394,
+      "max_b": 61.94341456183805,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "near_zero": 20.29764700468297,
+       "regular": 10.183236600200456
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-26dcabd23c",
+  "name": "NMSE example 3.10",
+  "body": "(/ (log (- c0 x)) (log (+ c0 x)))",
+  "group": "g-45f09d65",
+  "split": "train",
+  "cohort_s": 3.4144459170056507,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 2,
+   "overflow_ref": 0,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 70533,
+   "duplicate": 1049,
+   "short_near_zero": 544
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 10.557681750518702,
+   "p95_b": 46.54056838136273,
+   "max_b": 52.0,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.3620300781475361,
+    "extreme": 0.4870300781475361,
+    "regular": 13.935398974642425
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 10.062603557003682,
+   "p95_b": 46.3275746580277,
+   "max_b": 61.99859042974533,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.40333940430532605,
+    "extreme": 0.4376850341895471,
+    "regular": 13.27663400292243
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 4.999921657145023e-06,
+    "cpu_s": 1.4000000000180535e-05,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.062603557003682,
+      "p95_b": 46.3275746580277,
+      "max_b": 61.99859042974533,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.40333940430532605,
+       "extreme": 0.4376850341895471,
+       "regular": 13.27663400292243
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.062603557003682,
+      "p95_b": 46.3275746580277,
+      "max_b": 61.99859042974533,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.40333940430532605,
+       "extreme": 0.4376850341895471,
+       "regular": 13.27663400292243
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.03730174992233515,
+    "cpu_s": 0.0680120000000013,
+    "cost": {
+     "wall_s": 0.03726779203861952,
+     "cpu_s": 0.037176999999999794,
+     "gpu_s": 0.0,
+     "evals": 6,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 5,
+    "status_counts": {
+     "certified": 5,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 5,
+    "select_k": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (log1p (- x)) (log1p x))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "log1p-intro@1",
+       "log1p-intro-sub@0"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.4008524749909035,
+      "p95_b": 1.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.32421875,
+       "extreme": 0.322265625,
+       "regular": 0.4267225708212046
+      }
+     },
+     "effective": true
+    },
+    "select_1": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (log1p (- x)) (log1p x))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "log1p-intro@1",
+       "log1p-intro-sub@0"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.4008524749909035,
+      "p95_b": 1.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.32421875,
+       "extreme": 0.322265625,
+       "regular": 0.4267225708212046
+      }
+     },
+     "effective": true
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (log1p (- x)) (log1p x))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.4008524749909035,
+      "p95_b": 1.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.32421875,
+       "extreme": 0.322265625,
+       "regular": 0.4267225708212046
+      }
+     },
+     "effective": true
+    }
+   },
+   "herbie": {
+    "generate_s": 3.6810075829271227,
+    "cpu_s": 0.054358999999999824,
+    "cost": {
+     "wall_s": 3.6308825409505516,
+     "cpu_s": 3.5081550000000004,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "outside_contract:unsupported operator 'fma' in contract v0.1 candidates"
+     },
+     "n_forms": 1,
+     "raw_tail": ";; seed: 1\n\n(FPCore (x)\n  :name \"fpb-26dcabd23c-b0\"\n  :precision binary64\n  :pre (and (<= -1 x) (<= x 1))\n  :spec (/ (log (- 1 x)) (log (+ 1 x)))\n  (/ (* x (- (* -0.5 x) 1.0)) (fma -0.5 (* x x) x)))\n",
+     "timeout_per_branch_s": 60.0,
+     "reference_series_audit": {
+      "n": 4096,
+      "mean_b": 19.408560517802815,
+      "p95_b": 53.935871021355574,
+      "max_b": 54.05528243550119,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 53.91513353010178,
+       "extreme": 53.75205317367697,
+       "regular": 7.933549573107295
+      }
+     },
+     "reference_series_effective_numeric": false
+    },
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.062603557003682,
+      "p95_b": 46.3275746580277,
+      "max_b": 61.99859042974533,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.40333940430532605,
+       "extreme": 0.4376850341895471,
+       "regular": 13.27663400292243
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.062603557003682,
+      "p95_b": 46.3275746580277,
+      "max_b": 61.99859042974533,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.40333940430532605,
+       "extreme": 0.4376850341895471,
+       "regular": 13.27663400292243
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-273e43b513",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.0
+ },
+ {
+  "task_id": "fpb-27b4565b40",
+  "name": "expq2 (section 3.11)",
+  "body": "(/ (exp x) (- (exp x) c0))",
+  "group": "g-3a3149c0",
+  "split": "dev",
+  "cohort_s": 0.5990931250853464,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 10880,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 6065,
+   "duplicate": 2079,
+   "short_near_zero": 544
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 1.270185166095604,
+   "p95_b": 5.584962500721156,
+   "max_b": 49.606658377587266,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.0,
+    "extreme": 0.0,
+    "regular": 1.6935802214608053
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 1.7462975496905124,
+   "p95_b": 13.468624042918018,
+   "max_b": 51.52773978181633,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.0,
+    "extreme": 0.0,
+    "regular": 2.3283967329206834
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 4.042056389153004e-06,
+    "cpu_s": 4.999999999810711e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.7462975496905124,
+      "p95_b": 13.468624042918018,
+      "max_b": 51.52773978181633,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 2.3283967329206834
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.7462975496905124,
+      "p95_b": 13.468624042918018,
+      "max_b": 51.52773978181633,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 2.3283967329206834
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.0036599580198526382,
+    "cpu_s": 0.0059280000000008215,
+    "cost": {
+     "wall_s": 0.0036325419787317514,
+     "cpu_s": 0.003626999999999825,
+     "gpu_s": 0.0,
+     "evals": 3,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 2,
+    "status_counts": {
+     "certified": 2,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 2,
+    "select_k": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (exp x) (expm1 x))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "expm1-intro@1"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.025289297485527627,
+      "p95_b": 0.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 0.03371906331403684
+      }
+     },
+     "effective": true
+    },
+    "select_1": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (exp x) (expm1 x))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "expm1-intro@1"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.025289297485527627,
+      "p95_b": 0.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 0.03371906331403684
+      }
+     },
+     "effective": true
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (exp x) (expm1 x))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.025289297485527627,
+      "p95_b": 0.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 0.03371906331403684
+      }
+     },
+     "effective": true
+    }
+   },
+   "herbie": {
+    "generate_s": 3.458333791932091,
+    "cpu_s": 0.023926000000001224,
+    "cost": {
+     "wall_s": 3.4395829999120906,
+     "cpu_s": 3.337645000000002,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "ok"
+     },
+     "n_forms": 1,
+     "raw_tail": ";; seed: 1\n\n(FPCore (x)\n  :name \"fpb-27b4565b40-b0\"\n  :precision binary64\n  :pre (and (<=\n      -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n      x)\n     (<= x 710))\n  :spec (/ (exp x) (- (exp x) 1))\n  (/ (exp x) (expm1 x)))\n",
+     "timeout_per_branch_s": 60.0,
+     "reference_series_audit": {
+      "n": 4096,
+      "mean_b": 0.025289297485527627,
+      "p95_b": 0.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 0.03371906331403684
+      }
+     },
+     "reference_series_effective_numeric": true
+    },
+    "n_candidates": 1,
+    "status_counts": {
+     "certified": 1,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 1,
+    "select_k": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (exp x) (expm1 x))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "expm1-intro@1"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.025289297485527627,
+      "p95_b": 0.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 0.03371906331403684
+      }
+     },
+     "effective": true
+    },
+    "select_1": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (exp x) (expm1 x))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "expm1-intro@1"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.025289297485527627,
+      "p95_b": 0.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 0.03371906331403684
+      }
+     },
+     "effective": true
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (exp x) (expm1 x))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.025289297485527627,
+      "p95_b": 0.0,
+      "max_b": 1.584962500721156,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.0,
+       "extreme": 0.0,
+       "regular": 0.03371906331403684
+      }
+     },
+     "effective": true
+    }
+   }
+  }
+ },
+ {
+  "task_id": "fpb-28314692ef",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.289726269536884
+ },
+ {
+  "task_id": "fpb-289a64fd04",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.0078125
+ },
+ {
+  "task_id": "fpb-2b049cde27",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.0
+ },
+ {
+  "task_id": "fpb-2c062be160",
+  "name": "2isqrt (example 3.6)",
+  "body": "(- (/ c0 (sqrt x)) (/ c0 (sqrt (+ x c0))))",
+  "group": "g-45b3b017",
+  "split": "train",
+  "cohort_s": 0.23947495804168284,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 0,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 0,
+   "duplicate": 1006
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 26.207281851880307,
+   "p95_b": 61.71599897164477,
+   "max_b": 61.87239365325466,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.4841204092603023,
+    "extreme": 0.0,
+    "near_zero": 1.0495809562930551,
+    "regular": 41.62491068989782
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 24.47566715747305,
+   "p95_b": 61.683809659981144,
+   "max_b": 61.883992622684,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.5027641960187427,
+    "extreme": 0.0,
+    "near_zero": 1.099217924236656,
+    "regular": 38.8406710279058
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 4.00003045797348e-06,
+    "cpu_s": 6.000000000838668e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 24.47566715747305,
+      "p95_b": 61.683809659981144,
+      "max_b": 61.883992622684,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.5027641960187427,
+       "extreme": 0.0,
+       "near_zero": 1.099217924236656,
+       "regular": 38.8406710279058
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 24.47566715747305,
+      "p95_b": 61.683809659981144,
+      "max_b": 61.883992622684,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.5027641960187427,
+       "extreme": 0.0,
+       "near_zero": 1.099217924236656,
+       "regular": 38.8406710279058
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.023664708016440272,
+    "cpu_s": 0.0387789999999999,
+    "cost": {
+     "wall_s": 0.023631374933756888,
+     "cpu_s": 0.023597999999999786,
+     "gpu_s": 0.0,
+     "evals": 13,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 8,
+    "status_counts": {
+     "certified": 8,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 8,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 24.47566715747305,
+      "p95_b": 61.683809659981144,
+      "max_b": 61.883992622684,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.5027641960187427,
+       "extreme": 0.0,
+       "near_zero": 1.099217924236656,
+       "regular": 38.8406710279058
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 24.47566715747305,
+      "p95_b": 61.683809659981144,
+      "max_b": 61.883992622684,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.5027641960187427,
+       "extreme": 0.0,
+       "near_zero": 1.099217924236656,
+       "regular": 38.8406710279058
+      }
+     }
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (- (sqrt (+ x c0)) (sqrt x)) (* (sqrt x) (sqrt (+ x c0))))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 24.454020998502628,
+      "p95_b": 61.68219148824841,
+      "max_b": 61.88113244928119,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.49626285976755957,
+       "extreme": 0.0,
+       "near_zero": 1.080572734766299,
+       "regular": 38.81106647869744
+      }
+     },
+     "effective": false
+    }
+   },
+   "herbie": {
+    "generate_s": 4.698450041934848,
+    "cpu_s": 0.048185999999999396,
+    "cost": {
+     "wall_s": 4.670308416010812,
+     "cpu_s": 4.302524999999999,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "ok"
+     },
+     "n_forms": 1,
+     "raw_tail": ";; seed: 1\n\n(FPCore (x)\n  :name \"fpb-2c062be160-b0\"\n  :precision binary64\n  :pre (and (<= 1 x)\n     (<=\n      x\n      100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))\n  :spec (- (/ 1 (sqrt x)) (/ 1 (sqrt (+ x 1))))\n  (/ (/ (- 0.5 (/ 0.125 x)) x) (sqrt (+ x 1.0))))\n",
+     "timeout_per_branch_s": 60.0,
+     "reference_series_audit": {
+      "n": 4096,
+      "mean_b": 9.715710848859178,
+      "p95_b": 48.82749652023935,
+      "max_b": 48.82749652029056,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 24.223015851832447,
+       "extreme": 0.0,
+       "near_zero": 48.82749651832069,
+       "regular": 0.9350348841440569
+      }
+     },
+     "reference_series_effective_numeric": true
+    },
+    "n_candidates": 1,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 1,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 1,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 24.47566715747305,
+      "p95_b": 61.683809659981144,
+      "max_b": 61.883992622684,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.5027641960187427,
+       "extreme": 0.0,
+       "near_zero": 1.099217924236656,
+       "regular": 38.8406710279058
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 24.47566715747305,
+      "p95_b": 61.683809659981144,
+      "max_b": 61.883992622684,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.5027641960187427,
+       "extreme": 0.0,
+       "near_zero": 1.099217924236656,
+       "regular": 38.8406710279058
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-2c41922073",
+  "name": "sqrt C (should all be same)",
+  "body": "(sqrt (* c0 (* x x)))",
+  "group": "g-42c6666f",
+  "split": "train",
+  "cohort_s": 0.23780150001402944,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 14004,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 1288,
+   "duplicate": 7759,
+   "short_boundary": 544,
+   "short_extreme": 544
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 19.050408220941996,
+   "p95_b": 60.59033476568389,
+   "max_b": 60.922938873033814,
+   "nonfinite": 0,
+   "by_stratum": {
+    "near_zero": 20.52507392582548,
+    "regular": 18.83974169167293
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 19.135403867614123,
+   "p95_b": 60.640526269938825,
+   "max_b": 60.92275510754003,
+   "nonfinite": 0,
+   "by_stratum": {
+    "near_zero": 21.02409832351645,
+    "regular": 18.86559037391379
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 4.624947905540466e-06,
+    "cpu_s": 4.999999999810711e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 19.135403867614123,
+      "p95_b": 60.640526269938825,
+      "max_b": 60.92275510754003,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 21.02409832351645,
+       "regular": 18.86559037391379
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 19.135403867614123,
+      "p95_b": 60.640526269938825,
+      "max_b": 60.92275510754003,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 21.02409832351645,
+       "regular": 18.86559037391379
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.0034282919950783253,
+    "cpu_s": 0.00576600000000127,
+    "cost": {
+     "wall_s": 0.0034062500344589353,
+     "cpu_s": 0.003407000000001048,
+     "gpu_s": 0.0,
+     "evals": 4,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 3,
+    "status_counts": {
+     "certified": 3,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 3,
+    "select_k": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(* (sqrt c0) (fabs x))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "sqrt-mul-split@root",
+       "sqrt-square@1"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.387451171875,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 0.0,
+       "regular": 0.4428013392857143
+      }
+     },
+     "effective": true
+    },
+    "select_1": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(* (sqrt c0) (fabs x))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "sqrt-mul-split@root",
+       "sqrt-square@1"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.387451171875,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 0.0,
+       "regular": 0.4428013392857143
+      }
+     },
+     "effective": true
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(* (sqrt c0) (fabs x))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.387451171875,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 0.0,
+       "regular": 0.4428013392857143
+      }
+     },
+     "effective": true
+    }
+   },
+   "herbie": {
+    "generate_s": 3.3366859579691663,
+    "cpu_s": 0.004596000000001155,
+    "cost": {
+     "wall_s": 3.3360722919460386,
+     "cpu_s": 3.2138230000000014,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "outside_contract:unsupported operator 'hypot'"
+     },
+     "n_forms": 1,
+     "raw_tail": ";; seed: 1\n\n(FPCore (x)\n  :name \"fpb-2c41922073-b0\"\n  :precision binary64\n  :pre (and (<=\n      -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n      x)\n     (<=\n      x\n      179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368))\n  :spec (sqrt (* 2 (* x x)))\n  (hypot x x))\n",
+     "timeout_per_branch_s": 60.0
+    },
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 19.135403867614123,
+      "p95_b": 60.640526269938825,
+      "max_b": 60.92275510754003,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 21.02409832351645,
+       "regular": 18.86559037391379
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 19.135403867614123,
+      "p95_b": 60.640526269938825,
+      "max_b": 60.92275510754003,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 21.02409832351645,
+       "regular": 18.86559037391379
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-2ce31a8576",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.08203125
+ },
+ {
+  "task_id": "fpb-328846db87",
+  "name": "bug333 (missed optimization)",
+  "body": "(- (sqrt (+ c0 x)) (sqrt (- c0 x)))",
+  "group": "g-becb401b",
+  "split": "dev",
+  "cohort_s": 0.24336049996782094,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 0,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 0,
+   "duplicate": 897
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 39.55394356046927,
+   "p95_b": 61.80185469953113,
+   "max_b": 61.914041590155534,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.3125,
+    "extreme": 0.3125,
+    "near_zero": 20.646524899686078,
+    "regular": 59.03200471681362
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 39.32203626204394,
+   "p95_b": 61.78843925804823,
+   "max_b": 61.920126939811205,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 0.279296875,
+    "extreme": 0.267578125,
+    "near_zero": 20.517359767668555,
+    "regular": 58.70241106573659
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 8.125090971589088e-06,
+    "cpu_s": 7.000000000090267e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 39.32203626204394,
+      "p95_b": 61.78843925804823,
+      "max_b": 61.920126939811205,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.279296875,
+       "extreme": 0.267578125,
+       "near_zero": 20.517359767668555,
+       "regular": 58.70241106573659
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 39.32203626204394,
+      "p95_b": 61.78843925804823,
+      "max_b": 61.920126939811205,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.279296875,
+       "extreme": 0.267578125,
+       "near_zero": 20.517359767668555,
+       "regular": 58.70241106573659
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.04701233305968344,
+    "cpu_s": 0.06315299999999979,
+    "cost": {
+     "wall_s": 0.04697387490887195,
+     "cpu_s": 0.046974000000000515,
+     "gpu_s": 0.0,
+     "evals": 28,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 8,
+    "status_counts": {
+     "certified": 8,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 8,
+    "select_k": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (+ x x) (+ (sqrt (+ c0 x)) (sqrt (- c0 x))))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "sub-sqrt-conj@root",
+       "cancel-add-minus-sub@0"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.09716796875,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.337890625,
+       "extreme": 0.3828125,
+       "near_zero": 0.0,
+       "regular": 0.011328125
+      }
+     },
+     "effective": true
+    },
+    "select_1": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (+ x x) (+ (sqrt (+ c0 x)) (sqrt (- c0 x))))"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "sub-sqrt-conj@root",
+       "cancel-add-minus-sub@0"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.09716796875,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.337890625,
+       "extreme": 0.3828125,
+       "near_zero": 0.0,
+       "regular": 0.011328125
+      }
+     },
+     "effective": true
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (+ x x) (+ (sqrt (+ c0 x)) (sqrt (- c0 x))))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.09716796875,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.337890625,
+       "extreme": 0.3828125,
+       "near_zero": 0.0,
+       "regular": 0.011328125
+      }
+     },
+     "effective": true
+    }
+   },
+   "herbie": {
+    "generate_s": 2.832067000097595,
+    "cpu_s": 0.03958800000000018,
+    "cost": {
+     "wall_s": 2.7964125409489498,
+     "cpu_s": 2.712388999999998,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "outside_contract:unsupported operator 'fma' in contract v0.1 candidates"
+     },
+     "n_forms": 1,
+     "raw_tail": ";; seed: 1\n\n(FPCore (x)\n  :name \"fpb-328846db87-b0\"\n  :precision binary64\n  :pre (and (<= -1 x) (<= x 1))\n  :spec (- (sqrt (+ 1 x)) (sqrt (- 1 x)))\n  (fma 0.125 (* (* x x) x) x))\n",
+     "timeout_per_branch_s": 60.0,
+     "reference_series_audit": {
+      "n": 4096,
+      "mean_b": 12.813605329972868,
+      "p95_b": 50.21020535681742,
+      "max_b": 50.21020706013015,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 50.21019828086353,
+       "extreme": 50.21013340195368,
+       "near_zero": 0.0,
+       "regular": 0.4177021913931447
+      }
+     },
+     "reference_series_effective_numeric": true
+    },
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 39.32203626204394,
+      "p95_b": 61.78843925804823,
+      "max_b": 61.920126939811205,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.279296875,
+       "extreme": 0.267578125,
+       "near_zero": 20.517359767668555,
+       "regular": 58.70241106573659
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 39.32203626204394,
+      "p95_b": 61.78843925804823,
+      "max_b": 61.920126939811205,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.279296875,
+       "extreme": 0.267578125,
+       "near_zero": 20.517359767668555,
+       "regular": 58.70241106573659
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-33d44ecc81",
+  "name": "JAX exp2 as exp(log(2) * x)",
+  "body": "(exp (* (log c0) x))",
+  "group": "g-4be5cc6a",
+  "split": "train",
+  "cohort_s": 0.1721495829988271,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 0,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 0,
+   "duplicate": 944
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 1.835525537450973,
+   "p95_b": 8.977279923499916,
+   "max_b": 9.489847960439297,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 7.232625402521679,
+    "extreme": 7.4515788970861045,
+    "near_zero": 0.0,
+    "regular": 0.0
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 1.8847206131056484,
+   "p95_b": 8.807354922057604,
+   "max_b": 9.483815777264256,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 7.210473281554594,
+    "extreme": 7.800041465766526,
+    "near_zero": 0.0,
+    "regular": 0.013450031504813336
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 4.250090569257736e-06,
+    "cpu_s": 6.20000000015608e-05,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.8847206131056484,
+      "p95_b": 8.807354922057604,
+      "max_b": 9.483815777264256,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 7.210473281554594,
+       "extreme": 7.800041465766526,
+       "near_zero": 0.0,
+       "regular": 0.013450031504813336
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.8847206131056484,
+      "p95_b": 8.807354922057604,
+      "max_b": 9.483815777264256,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 7.210473281554594,
+       "extreme": 7.800041465766526,
+       "near_zero": 0.0,
+       "regular": 0.013450031504813336
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.005811624927446246,
+    "cpu_s": 0.005803000000000225,
+    "cost": {
+     "wall_s": 0.005778999999165535,
+     "cpu_s": 0.005770000000000053,
+     "gpu_s": 0.0,
+     "evals": 1,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.8847206131056484,
+      "p95_b": 8.807354922057604,
+      "max_b": 9.483815777264256,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 7.210473281554594,
+       "extreme": 7.800041465766526,
+       "near_zero": 0.0,
+       "regular": 0.013450031504813336
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.8847206131056484,
+      "p95_b": 8.807354922057604,
+      "max_b": 9.483815777264256,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 7.210473281554594,
+       "extreme": 7.800041465766526,
+       "near_zero": 0.0,
+       "regular": 0.013450031504813336
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "herbie": {
+    "generate_s": 2.858290834003128,
+    "cpu_s": 0.004018000000000299,
+    "cost": {
+     "wall_s": 2.856549374992028,
+     "cpu_s": 2.7370289999999997,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "outside_contract:unsupported operator 'pow'"
+     },
+     "n_forms": 1,
+     "raw_tail": ";; seed: 1\n\n(FPCore (x)\n  :name \"fpb-33d44ecc81-b0\"\n  :precision binary64\n  :pre (and (<= -1022 x) (<= x 102399/100))\n  :spec (exp (* (log 2) x))\n  (pow 2.0 x))\n",
+     "timeout_per_branch_s": 60.0
+    },
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.8847206131056484,
+      "p95_b": 8.807354922057604,
+      "max_b": 9.483815777264256,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 7.210473281554594,
+       "extreme": 7.800041465766526,
+       "near_zero": 0.0,
+       "regular": 0.013450031504813336
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 1.8847206131056484,
+      "p95_b": 8.807354922057604,
+      "max_b": 9.483815777264256,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 7.210473281554594,
+       "extreme": 7.800041465766526,
+       "near_zero": 0.0,
+       "regular": 0.013450031504813336
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-353f87aada",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.01171875
+ },
+ {
+  "task_id": "fpb-391548b91d",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.47785406513241463
+ },
+ {
+  "task_id": "fpb-39b4d48d4e",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.03999843175487939
+ },
+ {
+  "task_id": "fpb-3c3bfae27c",
+  "name": "exp1x",
+  "body": "(/ (- (exp x) c0) x)",
+  "group": "g-b94bae83",
+  "split": "train",
+  "cohort_s": 0.11634383397176862,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 0,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 0,
+   "duplicate": 878
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 2.335220223446419,
+   "p95_b": 5.321928094887363,
+   "max_b": 5.643856189774724,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 2.9702554792804166,
+    "extreme": 0.4375,
+    "near_zero": 3.9713859376833343,
+    "regular": 2.2605240741215207
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 2.216117946660561,
+   "p95_b": 5.285402218862249,
+   "max_b": 5.672425341971495,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 2.3461071994846985,
+    "extreme": 0.53515625,
+    "near_zero": 4.343031912604323,
+    "regular": 2.1009296422390937
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 3.0420487746596336e-06,
+    "cpu_s": 2.9999999995311555e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 2.216117946660561,
+      "p95_b": 5.285402218862249,
+      "max_b": 5.672425341971495,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 2.3461071994846985,
+       "extreme": 0.53515625,
+       "near_zero": 4.343031912604323,
+       "regular": 2.1009296422390937
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 2.216117946660561,
+      "p95_b": 5.285402218862249,
+      "max_b": 5.672425341971495,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 2.3461071994846985,
+       "extreme": 0.53515625,
+       "near_zero": 4.343031912604323,
+       "regular": 2.1009296422390937
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.00887104100547731,
+    "cpu_s": 0.014730999999999383,
+    "cost": {
+     "wall_s": 0.008851916994899511,
+     "cpu_s": 0.008853000000000222,
+     "gpu_s": 0.0,
+     "evals": 3,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 2,
+    "status_counts": {
+     "certified": 2,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 2,
+    "select_k": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (expm1 x) x)"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "expm1-intro@0"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.222412109375,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.25390625,
+       "extreme": 0.373046875,
+       "near_zero": 0.19140625,
+       "regular": 0.1921875
+      }
+     },
+     "effective": true
+    },
+    "select_1": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (expm1 x) x)"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "expm1-intro@0"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.222412109375,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.25390625,
+       "extreme": 0.373046875,
+       "near_zero": 0.19140625,
+       "regular": 0.1921875
+      }
+     },
+     "effective": true
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (expm1 x) x)"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.222412109375,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.25390625,
+       "extreme": 0.373046875,
+       "near_zero": 0.19140625,
+       "regular": 0.1921875
+      }
+     },
+     "effective": true
+    }
+   },
+   "herbie": {
+    "generate_s": 3.700239000027068,
+    "cpu_s": 0.05648300000000006,
+    "cost": {
+     "wall_s": 3.650957667035982,
+     "cpu_s": 3.519728999999998,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "ok"
+     },
+     "n_forms": 1,
+     "raw_tail": ";; seed: 1\n\n(FPCore (x)\n  :name \"fpb-3c3bfae27c-b0\"\n  :precision binary64\n  :pre (and (<= 1/100 x) (<= x 1/2))\n  :spec (/ (- (exp x) 1) x)\n  (/ (expm1 x) x))\n",
+     "timeout_per_branch_s": 60.0,
+     "reference_series_audit": {
+      "n": 4096,
+      "mean_b": 0.222412109375,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.25390625,
+       "extreme": 0.373046875,
+       "near_zero": 0.19140625,
+       "regular": 0.1921875
+      }
+     },
+     "reference_series_effective_numeric": true
+    },
+    "n_candidates": 1,
+    "status_counts": {
+     "certified": 1,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 1,
+    "select_k": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (expm1 x) x)"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "expm1-intro@0"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.222412109375,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.25390625,
+       "extreme": 0.373046875,
+       "near_zero": 0.19140625,
+       "regular": 0.1921875
+      }
+     },
+     "effective": true
+    },
+    "select_1": {
+     "deployed": true,
+     "candidate": {
+      "b0": "(/ (expm1 x) x)"
+     },
+     "semantic_status": "certified",
+     "derivation": {
+      "b0": [
+       "expm1-intro@0"
+      ]
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.222412109375,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.25390625,
+       "extreme": 0.373046875,
+       "near_zero": 0.19140625,
+       "regular": 0.1921875
+      }
+     },
+     "effective": true
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (expm1 x) x)"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 0.222412109375,
+      "p95_b": 1.0,
+      "max_b": 1.0,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.25390625,
+       "extreme": 0.373046875,
+       "near_zero": 0.19140625,
+       "regular": 0.1921875
+      }
+     },
+     "effective": true
+    }
+   }
+  }
+ },
+ {
+  "task_id": "fpb-3e09f312f2",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.203125
+ },
+ {
+  "task_id": "fpb-3f9a03cd6f",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.1796875
+ },
+ {
+  "task_id": "fpb-40b747626c",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.01953125
+ },
+ {
+  "task_id": "fpb-412a734a9a",
+  "name": "Data.Random.Distribution.T:$ccdf from random-fu-0.2.6.2",
+  "body": "(/ (+ x y) (+ y y))",
+  "group": "g-644de71f",
+  "split": "dev",
+  "cohort_s": 0.090315958019346,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 919,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 8,
+   "duplicate": 0
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 10.897941705633567,
+   "p95_b": 61.997179480937625,
+   "max_b": 61.997179480937625,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 42.62306089314462,
+    "extreme": 42.62306089314462,
+    "near_zero": 0.0,
+    "regular": 0.38748237175586014
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 10.242698321470169,
+   "p95_b": 61.997179480937625,
+   "max_b": 61.997179480937625,
+   "nonfinite": 0,
+   "by_stratum": {
+    "boundary": 40.68564707270317,
+    "extreme": 41.04891375788448,
+    "near_zero": 0.005859375,
+    "regular": 0.04023327323474126
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 2.9999064281582832e-06,
+    "cpu_s": 4.999999999810711e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.242698321470169,
+      "p95_b": 61.997179480937625,
+      "max_b": 61.997179480937625,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 40.68564707270317,
+       "extreme": 41.04891375788448,
+       "near_zero": 0.005859375,
+       "regular": 0.04023327323474126
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.242698321470169,
+      "p95_b": 61.997179480937625,
+      "max_b": 61.997179480937625,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 40.68564707270317,
+       "extreme": 41.04891375788448,
+       "near_zero": 0.005859375,
+       "regular": 0.04023327323474126
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.001450875075533986,
+    "cpu_s": 0.002485999999999322,
+    "cost": {
+     "wall_s": 0.0014335830928757787,
+     "cpu_s": 0.0014339999999997133,
+     "gpu_s": 0.0,
+     "evals": 2,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 1,
+    "status_counts": {
+     "certified": 1,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 1,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.242698321470169,
+      "p95_b": 61.997179480937625,
+      "max_b": 61.997179480937625,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 40.68564707270317,
+       "extreme": 41.04891375788448,
+       "near_zero": 0.005859375,
+       "regular": 0.04023327323474126
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.242698321470169,
+      "p95_b": 61.997179480937625,
+      "max_b": 61.997179480937625,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 40.68564707270317,
+       "extreme": 41.04891375788448,
+       "near_zero": 0.005859375,
+       "regular": 0.04023327323474126
+      }
+     }
+    },
+    "oracle_best_at_k": {
+     "candidate": {
+      "b0": "(/ (+ x y) (* 2 y))"
+     },
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.242698321470169,
+      "p95_b": 61.997179480937625,
+      "max_b": 61.997179480937625,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 40.68564707270317,
+       "extreme": 41.04891375788448,
+       "near_zero": 0.005859375,
+       "regular": 0.04023327323474126
+      }
+     },
+     "effective": false
+    }
+   },
+   "herbie": {
+    "generate_s": 2.7926443750038743,
+    "cpu_s": 0.029531000000000418,
+    "cost": {
+     "wall_s": 2.776944875018671,
+     "cpu_s": 2.661561000000006,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "ok"
+     },
+     "n_forms": 1,
+     "raw_tail": "b-412a734a9a-b0\"\n  :precision binary64\n  :pre (and (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           x)\n          (<=\n           x\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368))\n     (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           y)\n          (<=\n           y\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368)))\n  :spec (/ (+ x y) (+ y y))\n  (+ 0.5 (/ x (+ y y))))\n",
+     "timeout_per_branch_s": 60.0,
+     "reference_series_audit": {
+      "n": 4096,
+      "mean_b": 0.03546193576904568,
+      "p95_b": 0.0,
+      "max_b": 51.50841897177918,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 0.10060238080425621,
+       "extreme": 0.17804435046388822,
+       "near_zero": 0.0,
+       "regular": 0.0010097509768442017
+      }
+     },
+     "reference_series_effective_numeric": true
+    },
+    "n_candidates": 1,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 1,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 1,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.242698321470169,
+      "p95_b": 61.997179480937625,
+      "max_b": 61.997179480937625,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 40.68564707270317,
+       "extreme": 41.04891375788448,
+       "near_zero": 0.005859375,
+       "regular": 0.04023327323474126
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 10.242698321470169,
+      "p95_b": 61.997179480937625,
+      "max_b": 61.997179480937625,
+      "nonfinite": 0,
+      "by_stratum": {
+       "boundary": 40.68564707270317,
+       "extreme": 41.04891375788448,
+       "near_zero": 0.005859375,
+       "regular": 0.04023327323474126
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ },
+ {
+  "task_id": "fpb-41a1d3ba27",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.00390625
+ },
+ {
+  "task_id": "fpb-41f2ae6751",
+  "status": "below_headroom",
+  "orig_probe_mean": 0.19921875
+ },
+ {
+  "task_id": "fpb-4220eeb14a",
+  "name": "Data.Octree.Internal:octantDistance  from Octree-0.5.4.2",
+  "body": "(sqrt (+ (* x x) (* y y)))",
+  "group": "g-64af0400",
+  "split": "train",
+  "cohort_s": 0.6084801249671727,
+  "n_probe": 256,
+  "n_audit": 4096,
+  "exclusions": {
+   "undefined": 0,
+   "overflow_ref": 220,
+   "unresolved_ref": 0,
+   "orig_nonfinite": 24728,
+   "duplicate": 0,
+   "short_boundary": 544,
+   "short_extreme": 544
+  },
+  "orig_probe": {
+   "n": 256,
+   "mean_b": 6.376431075755675,
+   "p95_b": 60.102700542418596,
+   "max_b": 60.877821568336174,
+   "nonfinite": 0,
+   "by_stratum": {
+    "near_zero": 15.0733818503132,
+    "regular": 5.1340095365331715
+   }
+  },
+  "orig_audit": {
+   "n": 4096,
+   "mean_b": 8.11982825639519,
+   "p95_b": 60.49698235415161,
+   "max_b": 60.92052238418387,
+   "nonfinite": 0,
+   "by_stratum": {
+    "near_zero": 19.129018665486274,
+    "regular": 6.547086769382177
+   }
+  },
+  "methods": {
+   "original": {
+    "generate_s": 3.915978595614433e-06,
+    "cpu_s": 4.999999999810711e-06,
+    "cost": {},
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.11982825639519,
+      "p95_b": 60.49698235415161,
+      "max_b": 60.92052238418387,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 19.129018665486274,
+       "regular": 6.547086769382177
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.11982825639519,
+      "p95_b": 60.49698235415161,
+      "max_b": 60.92052238418387,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 19.129018665486274,
+       "regular": 6.547086769382177
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "rules": {
+    "generate_s": 0.0005662500625476241,
+    "cpu_s": 0.0005660000000009546,
+    "cost": {
+     "wall_s": 0.0005466670263558626,
+     "cpu_s": 0.000546999999999187,
+     "gpu_s": 0.0,
+     "evals": 1,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {}
+    },
+    "notes": {},
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.11982825639519,
+      "p95_b": 60.49698235415161,
+      "max_b": 60.92052238418387,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 19.129018665486274,
+       "regular": 6.547086769382177
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.11982825639519,
+      "p95_b": 60.49698235415161,
+      "max_b": 60.92052238418387,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 19.129018665486274,
+       "regular": 6.547086769382177
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   },
+   "herbie": {
+    "generate_s": 3.0019158750073984,
+    "cpu_s": 0.0039130000000007215,
+    "cost": {
+     "wall_s": 3.0015091249952093,
+     "cpu_s": 2.574061999999998,
+     "gpu_s": 0.0,
+     "evals": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "notes": {
+      "cmd": "/opt/homebrew/bin/racket -l herbie improve --seed 1 --timeout 60.0 --threads 1",
+      "returncode": 0,
+      "stderr_tail": "Starting Herbie 2.3 with 1 workers and seed 1...\n"
+     }
+    },
+    "notes": {
+     "contract": {
+      "b0": "outside_contract:unsupported operator 'hypot'"
+     },
+     "n_forms": 1,
+     "raw_tail": "\"fpb-4220eeb14a-b0\"\n  :precision binary64\n  :pre (and (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           x)\n          (<=\n           x\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368))\n     (and (<=\n           -179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368\n           y)\n          (<=\n           y\n           179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368)))\n  :spec (sqrt (+ (* x x) (* y y)))\n  (hypot x y))\n",
+     "timeout_per_branch_s": 60.0
+    },
+    "n_candidates": 0,
+    "status_counts": {
+     "certified": 0,
+     "numerically_checked": 0,
+     "unresolved": 0,
+     "rejected": 0,
+     "unchanged": 0,
+     "not_parsed": 0
+    },
+    "parse_valid": 0,
+    "select_k": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.11982825639519,
+      "p95_b": 60.49698235415161,
+      "max_b": 60.92052238418387,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 19.129018665486274,
+       "regular": 6.547086769382177
+      }
+     }
+    },
+    "select_1": {
+     "deployed": false,
+     "effective": false,
+     "audit": {
+      "n": 4096,
+      "mean_b": 8.11982825639519,
+      "p95_b": 60.49698235415161,
+      "max_b": 60.92052238418387,
+      "nonfinite": 0,
+      "by_stratum": {
+       "near_zero": 19.129018665486274,
+       "regular": 6.547086769382177
+      }
+     }
+    },
+    "oracle_best_at_k": null
+   }
+  }
+ }
+]
