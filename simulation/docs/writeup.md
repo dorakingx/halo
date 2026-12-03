@@ -1,6 +1,8 @@
 # PrecisionPatch: teaching a 4B model to propose floating-point fixes that a verifier can certify
 
-Team lead: @dorakingx · White Circle Halo Competition, track `ft-hf` · Draft, 2026-12-03 (not yet published)
+Team lead: @dorakingx · White Circle Halo Competition, track `ft-hf` · 2026-12-03
+
+Code: [github.com/dorakingx/halo, branch `precisionpatch`](https://github.com/dorakingx/halo/tree/precisionpatch/simulation) · Model: [doraking/precisionpatch-qwen3-4b-lora](https://huggingface.co/doraking/precisionpatch-qwen3-4b-lora) · Data: [doraking/precisionpatch-data](https://huggingface.co/datasets/doraking/precisionpatch-data)
 
 ## What and why
 
