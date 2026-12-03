@@ -9,11 +9,11 @@
     "en": "Halo Competition (planned track ft-hf): post-train a small dense LLM with Halo to propose accuracy improvements of numerical expressions, and compare Base, SFT, rule search and Herbie under one verifier and budget. This round: experiment design and baseline only.",
     "ja": "Halo Competition（予定部門 ft-hf）：小型 dense LLM を Halo で事後学習し、数値式の精度改善候補を提案させる。Base・SFT・規則探索・Herbie を同一の検証器と予算で比較する。今回は実験設計とベースラインのみ。"
   },
-  "updated": "2026-12-03T17:01:50+09:00",
+  "updated": "2026-12-03T18:01:35+09:00",
   "status": "awaiting_review",
   "headline": {
-    "en": "Submission package is ready and private: adapter, dataset, writeup Space, manifest and a one-commit branch. The manifest's eval command, rerun from a clean export of that branch on 1x H200, gives 0.130 for the adapter and 0.000 for the base model, as reported. Decide PP-PUB-01 (what to make public).",
-    "ja": "提出物を非公開で準備済み：アダプタ・データ・writeup の Space・マニフェスト・1コミットのブランチ。マニフェストの評価コマンドを、そのブランチのクリーンな書き出しから 1x H200 で再実行し、アダプタ 0.130、Base 0.000 と報告どおり再現。PP-PUB-01（何を公開するか）をご判断ください。"
+    "en": "Final submission is in: X post linked in finetune.post, final_review: true, pushed to branch precisionpatch of the public fork dorakingx/halo. Remaining: PP-TRAJ-01 (trajectories, optional); push nothing after the cutoff (Dec 11 07:59 JST).",
+    "ja": "最終提出完了：X 投稿を finetune.post に記入し final_review: true にして、公開 fork dorakingx/halo のブランチ precisionpatch に push。残りは PP-TRAJ-01（トラジェクトリ、任意）。締切（12/11 07:59 JST）以降は何も push しない。"
   },
   "question": {
     "en": "Under the same input domains, protected output grammar, independent verifier and candidate budget, does SFT on verified numerical rewrites raise the rate of effective accuracy improvements on expression groups held out from the additional training?",
@@ -132,55 +132,43 @@
       "status": "awaiting_review",
       "gate_date": "",
       "summary": {
-        "en": "Submission package ready in private; publication awaits PP-PUB-01.",
-        "ja": "提出物は非公開で準備済み。公開は PP-PUB-01 待ち。"
+        "en": "Final submission pushed (final_review: true); PP-TRAJ-01 still open.",
+        "ja": "最終提出を push 済み（final_review: true）。PP-TRAJ-01 は未決。"
       }
     }
   ],
   "this_round": {
     "title": {
-      "en": "Submission package (private)",
-      "ja": "提出物の準備（非公開）"
+      "en": "Publication",
+      "ja": "公開"
     },
     "date": "2026-12-03",
     "done": [
       {
-        "en": "Hugging Face, all private: model doraking/precisionpatch-qwen3-4b-lora (SFT training seed 0, card with per-seed rates), dataset doraking/precisionpatch-data (teacher_v1, pool v1, few-shot file, card), static Space doraking/precisionpatch with the writeup and the main figure.",
-        "ja": "Hugging Face（すべて非公開）：モデル doraking/precisionpatch-qwen3-4b-lora（SFT 学習 seed 0、seed 別の率を載せたカード）、データ doraking/precisionpatch-data（teacher_v1・プール v1・few-shot ファイル・カード）、writeup と主図を載せた静的 Space doraking/precisionpatch。"
+        "en": "Writeup header finalised (no draft label; links to code, model and data); writeup URL written into the manifest.",
+        "ja": "writeup の見出しを確定（下書き表記を外し、コード・モデル・データへのリンクを追加）。マニフェストに writeup の URL を記入。"
       },
       {
-        "en": "competition/submission.yaml filled (keys and types checked against the template; final_review false, writeup and X post left empty until published) and competition/SUBMISSION.md in step with it.",
-        "ja": "competition/submission.yaml を記入（キーと型をテンプレートと照合。final_review は false、writeup と X 投稿は公開まで空欄）。competition/SUBMISSION.md も同じ内容に。"
+        "en": "Made public: huggingface.co/doraking/precisionpatch-qwen3-4b-lora, huggingface.co/datasets/doraking/precisionpatch-data, huggingface.co/spaces/doraking/precisionpatch; each opens without signing in (HTTP 200 without a token).",
+        "ja": "公開：huggingface.co/doraking/precisionpatch-qwen3-4b-lora、huggingface.co/datasets/doraking/precisionpatch-data、huggingface.co/spaces/doraking/precisionpatch。いずれもログインなしで開けることを確認（トークンなしで HTTP 200）。"
       },
       {
-        "en": "Headline in the manifest: the released adapter (training seed 0, the recipe seed fixed at design time) scores 0.130; points list every training seed (0.130, 0.105, 0.105), the pre-registered 3-seed mean 0.113 with its interval, k=1, and the comparisons where SFT loses (rule search 0.167).",
-        "ja": "マニフェストの見出し：公開するアダプタ（学習 seed 0、設計時に固定したレシピの seed）は 0.130。points には全学習 seed（0.130・0.105・0.105）、事前登録の3 seed 平均 0.113 と区間、k=1、SFT が負ける比較（規則探索 0.167）も載せた。"
+        "en": "Pushed precisionpatch-final (commit 680d777b: 3 commits on competition@cd5d8f79, no local paths) to the public fork dorakingx/halo as branch precisionpatch; readable without signing in.",
+        "ja": "precisionpatch-final（commit 680d777b：competition@cd5d8f79 の上の3コミット、ローカルパスなし）を公開 fork dorakingx/halo のブランチ precisionpatch として push。ログインなしで読めることを確認。"
       },
       {
-        "en": "eval_model.py now also takes the adapter repo as --model (it loads the base model and revision the adapter records), so one command scores the base model and ours.",
-        "ja": "eval_model.py はアダプタのリポジトリも --model に受け付ける（アダプタが記録する Base とリビジョンを読み込む）。1つのコマンドで Base と本モデルを採点できる。"
-      },
-      {
-        "en": "Branch precisionpatch-final: one commit on top of competition@cd5d8f79 holding exactly the final tree (no local paths, no file over 10 MB, no links), pushed to the private copy only; it goes to the public fork as branch precisionpatch.",
-        "ja": "ブランチ precisionpatch-final：competition@cd5d8f79 の上に最終ツリーだけを載せた1コミット（ローカルパスなし・10 MB 超のファイルなし・リンクなし）。非公開コピーにのみ push。公開 fork へはブランチ名 precisionpatch で送る。"
-      },
-      {
-        "en": "Reproduction (run sub-repro-001): the manifest's eval command from a clean export of that branch in the public Halo image, 1x H200: adapter 0.130 in 5.9 min, base 0.000 in 1.3 min (sampling seed 0).",
-        "ja": "再現（run sub-repro-001）：そのブランチのクリーンな書き出しから、公開 Halo イメージ・1x H200 でマニフェストの評価コマンドを実行：アダプタ 0.130（5.9 分）、Base 0.000（1.3 分）、sampling seed 0。"
+        "en": "X post by the participant (https://x.com/dorakingxyz/status/2128414171436028183) written into finetune.post; final_review: true; manifest keys still match the template; final commit pushed to the public fork.",
+        "ja": "ご本人の X 投稿（https://x.com/dorakingxyz/status/2128414171436028183）を finetune.post に記入。final_review: true。マニフェストのキーはテンプレートと一致。最終コミットを公開 fork に push。"
       }
     ],
     "not_done": [
       {
-        "en": "Nothing is public: no visibility change, no push to the public fork dorakingx/halo, no X post. final_review stays false.",
-        "ja": "何も公開していない：公開設定の変更、公開 fork dorakingx/halo への push、X 投稿はいずれも未実施。final_review は false のまま。"
+        "en": "Trajectories: not submitted (trajectories: []) unless you choose B on PP-TRAJ-01.",
+        "ja": "トラジェクトリ：PP-TRAJ-01 で B を選ばない限り提出しない（trajectories: []）。"
       },
       {
-        "en": "The private branch precisionpatch has a commit with a local path in a run record (fixed in precisionpatch-final); it must never be pushed to the public fork. You may delete it from the private copy.",
-        "ja": "非公開のブランチ precisionpatch には run 記録にローカルパスを含むコミットがある（precisionpatch-final で修正済み）。公開 fork には絶対に送らない。非公開コピーから削除しても構わない。"
-      },
-      {
-        "en": "Trajectories (agent session logs) not prepared: they would publish conversation content and need your decision (PP-TRAJ-01).",
-        "ja": "トラジェクトリ（エージェントのセッションログ）は未準備：会話内容の公開になるため、ご判断が必要（PP-TRAJ-01）。"
+        "en": "The private branch precisionpatch (with a local path) was not pushed anywhere public; you may delete it.",
+        "ja": "ローカルパスを含む非公開ブランチ precisionpatch はどこにも公開していない。削除して構わない。"
       }
     ]
   },
@@ -409,7 +397,7 @@
     },
     {
       "id": "PP-PUB-01",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "Publish the submission",
         "ja": "提出物の公開"
@@ -452,8 +440,8 @@
         "en": "Choose A if you have already read the drafts and are happy with them.",
         "ja": "下書きを読んで問題がなければ A。"
       },
-      "decision": "",
-      "decided": ""
+      "decision": "そのまま公開して",
+      "decided": "2026-12-03"
     },
     {
       "id": "PP-TRAJ-01",
@@ -506,16 +494,16 @@
   ],
   "next": {
     "proposal": {
-      "en": "Read the private drafts, then decide PP-PUB-01 and PP-TRAJ-01.",
-      "ja": "非公開の下書きを読み、PP-PUB-01 と PP-TRAJ-01 をご判断ください。"
+      "en": "Nothing else is required. Keep the Space and the repositories online until results are out (Dec 18).",
+      "ja": "必須の作業は残っていない。結果発表（12/18）まで Space とリポジトリを公開のまま保つ。"
     },
     "needs_from_you": {
-      "en": "PP-PUB-01 (publish), PP-TRAJ-01 (trajectories); later the X post, which you publish yourself.",
-      "ja": "PP-PUB-01（公開）、PP-TRAJ-01（トラジェクトリ）。その後の X 投稿はご本人が行う。"
+      "en": "Only PP-TRAJ-01 if you want trajectories judged.",
+      "ja": "トラジェクトリを審査に出したい場合のみ PP-TRAJ-01。"
     },
     "reply": {
-      "en": "sim-lab precisionpatch: PP-PUB-01 — go with A; PP-TRAJ-01 — A",
-      "ja": "sim-lab precisionpatch: PP-PUB-01 は A、PP-TRAJ-01 は A で進めて"
+      "en": "sim-lab precisionpatch: PP-TRAJ-01 — A",
+      "ja": "sim-lab precisionpatch: PP-TRAJ-01 は A"
     }
   },
   "checks": [
@@ -1055,6 +1043,24 @@
         "ja": "提出物を非公開で準備。クリーンなブランチからの再実行でアダプタ 0.130・Base 0.000 を再現。PP-PUB-01 と PP-TRAJ-01 を提示。"
       },
       "human": "A：提出準備"
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "submission",
+      "summary": {
+        "en": "Published model, dataset, writeup Space; pushed branch precisionpatch to the public fork. final_review false until the X post.",
+        "ja": "モデル・データ・writeup の Space を公開し、公開 fork にブランチ precisionpatch を push。X 投稿までは final_review は false。"
+      },
+      "human": "そのまま公開して"
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "submission",
+      "summary": {
+        "en": "Final submission: finetune.post set, final_review: true, pushed to the public fork.",
+        "ja": "最終提出：finetune.post を記入、final_review: true、公開 fork に push。"
+      },
+      "human": "https://x.com/dorakingxyz/status/2128414171436028183"
     }
   ]
 }

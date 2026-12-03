@@ -1,6 +1,6 @@
 # PrecisionPatch status
 
-- Project code: `precisionpatch` · updated 2026-12-03 · phase: **submission package ready (private)**; awaiting `PP-PUB-01` and `PP-TRAJ-01`
+- Project code: `precisionpatch` · updated 2026-12-03 · phase: **final submission pushed** (`final_review: true`); only `PP-TRAJ-01` open
 - Official cutoff: **Dec 10, 11:59 PM CET = 2026-12-11 07:59 JST** (README of `whitecircle/halo@competition`).
   Internal freeze target: 2026-12-09 JST.
 - Repository: private copy `dorakingx/halo-private` (PRIVATE), branch `work` from `competition@cd5d8f79`, pushed and
@@ -69,7 +69,7 @@ Runs `main-001` (HF Jobs) and `main-001-cpu`; GPU total so far H200 1.1 h = $5.5
 | Submission branch | `precisionpatch-final` on the private copy: one commit on `competition@cd5d8f79` with the final tree; goes to the public fork as `precisionpatch` | pushed to private only; the older private branch `precisionpatch` holds a local path and must not be pushed publicly |
 | Reproduction | run `sub-repro-001`: manifest eval command from a clean export, 1x H200 | adapter 0.130 (5.9 min), base 0.000 (1.3 min), per task identical to `main-001` |
 
-Not done: any visibility change, push to the public fork `dorakingx/halo`, X post, trajectories (PP-PUB-01, PP-TRAJ-01).
+Published 2026-12-03 (PP-PUB-01 = A): the three Hugging Face repositories are public and open without signing in; branch `precisionpatch` of the public fork `dorakingx/halo` holds commit 680d777b. Then the participant's X post (https://x.com/dorakingxyz/status/2128414171436028183) went into `finetune.post` with `final_review: true` and was pushed to the public fork. Not done: trajectories (PP-TRAJ-01).
 
 ## Pilot results (2026-12-03, dev split only; test untouched)
 
@@ -106,7 +106,7 @@ Runs: `pilot-sft-004`, `pilot-sft-004-evalsft`, `dev-baselines-001`; launcher fa
 | 2026-12-03 | — | HF credits claimed; pilot run on HF Jobs (no card) |
 | 2026-12-03 | PP-MAIN-01 | **A** — "A：今すぐ実行" |
 | 2026-12-03 | PP-SUB-01 | **A** — "A：提出準備"; package prepared privately |
-| pending | PP-PUB-01 | publish model, dataset, writeup Space and push `precisionpatch` to the public fork |
+| 2026-12-03 | PP-PUB-01 | **A** — "そのまま公開して"; model, dataset, Space public; `precisionpatch-final` pushed to `dorakingx/halo` as `precisionpatch` (680d777b) |
 | pending | PP-TRAJ-01 | submit agent trajectories or not |
 
 ## Resume
