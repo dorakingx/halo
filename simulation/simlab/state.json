@@ -9,7 +9,7 @@
     "en": "Halo Competition (planned track ft-hf): post-train a small dense LLM with Halo to propose accuracy improvements of numerical expressions, and compare Base, SFT, rule search and Herbie under one verifier and budget. This round: experiment design and baseline only.",
     "ja": "Halo Competition（予定部門 ft-hf）：小型 dense LLM を Halo で事後学習し、数値式の精度改善候補を提案させる。Base・SFT・規則探索・Herbie を同一の検証器と予算で比較する。今回は実験設計とベースラインのみ。"
   },
-  "updated": "2026-12-03T17:01:05+09:00",
+  "updated": "2026-12-03T17:01:50+09:00",
   "status": "awaiting_review",
   "headline": {
     "en": "Submission package is ready and private: adapter, dataset, writeup Space, manifest and a one-commit branch. The manifest's eval command, rerun from a clean export of that branch on 1x H200, gives 0.130 for the adapter and 0.000 for the base model, as reported. Decide PP-PUB-01 (what to make public).",
@@ -161,8 +161,8 @@
         "ja": "eval_model.py はアダプタのリポジトリも --model に受け付ける（アダプタが記録する Base とリビジョンを読み込む）。1つのコマンドで Base と本モデルを採点できる。"
       },
       {
-        "en": "Branch precisionpatch: one commit on top of competition@cd5d8f79 holding exactly the final tree (no local paths, no file over 10 MB, no links), pushed to the private copy only.",
-        "ja": "ブランチ precisionpatch：competition@cd5d8f79 の上に最終ツリーだけを載せた1コミット（ローカルパスなし・10 MB 超のファイルなし・リンクなし）。非公開コピーにのみ push。"
+        "en": "Branch precisionpatch-final: one commit on top of competition@cd5d8f79 holding exactly the final tree (no local paths, no file over 10 MB, no links), pushed to the private copy only; it goes to the public fork as branch precisionpatch.",
+        "ja": "ブランチ precisionpatch-final：competition@cd5d8f79 の上に最終ツリーだけを載せた1コミット（ローカルパスなし・10 MB 超のファイルなし・リンクなし）。非公開コピーにのみ push。公開 fork へはブランチ名 precisionpatch で送る。"
       },
       {
         "en": "Reproduction (run sub-repro-001): the manifest's eval command from a clean export of that branch in the public Halo image, 1x H200: adapter 0.130 in 5.9 min, base 0.000 in 1.3 min (sampling seed 0).",
@@ -173,6 +173,10 @@
       {
         "en": "Nothing is public: no visibility change, no push to the public fork dorakingx/halo, no X post. final_review stays false.",
         "ja": "何も公開していない：公開設定の変更、公開 fork dorakingx/halo への push、X 投稿はいずれも未実施。final_review は false のまま。"
+      },
+      {
+        "en": "The private branch precisionpatch has a commit with a local path in a run record (fixed in precisionpatch-final); it must never be pushed to the public fork. You may delete it from the private copy.",
+        "ja": "非公開のブランチ precisionpatch には run 記録にローカルパスを含むコミットがある（precisionpatch-final で修正済み）。公開 fork には絶対に送らない。非公開コピーから削除しても構わない。"
       },
       {
         "en": "Trajectories (agent session logs) not prepared: they would publish conversation content and need your decision (PP-TRAJ-01).",
@@ -418,8 +422,8 @@
         {
           "label": "A",
           "text": {
-            "en": "Publish now: make doraking/precisionpatch-qwen3-4b-lora, doraking/precisionpatch-data and the Space doraking/precisionpatch public, push branch precisionpatch to dorakingx/halo. Then you post on X; with its URL I fill writeup and finetune.post, set final_review: true and push that last commit.",
-            "ja": "今すぐ公開：doraking/precisionpatch-qwen3-4b-lora、doraking/precisionpatch-data、Space doraking/precisionpatch を公開し、ブランチ precisionpatch を dorakingx/halo に push。その後あなたが X に投稿し、その URL で writeup と finetune.post を埋め、final_review: true にして最後のコミットを push。"
+            "en": "Publish now: make doraking/precisionpatch-qwen3-4b-lora, doraking/precisionpatch-data and the Space doraking/precisionpatch public, push branch precisionpatch-final to dorakingx/halo as precisionpatch. Then you post on X; with its URL I fill writeup and finetune.post, set final_review: true and push that last commit.",
+            "ja": "今すぐ公開：doraking/precisionpatch-qwen3-4b-lora、doraking/precisionpatch-data、Space doraking/precisionpatch を公開し、ブランチ precisionpatch-final を dorakingx/halo の precisionpatch として push。その後あなたが X に投稿し、その URL で writeup と finetune.post を埋め、final_review: true にして最後のコミットを push。"
           },
           "tradeoff": {
             "en": "Done days before the cutoff; later fixes are still possible by pushing again.",

@@ -66,7 +66,7 @@ Runs `main-001` (HF Jobs) and `main-001-cpu`; GPU total so far H200 1.1 h = $5.5
 | Training data, pool, few-shot file + card | HF dataset `doraking/precisionpatch-data` | private |
 | Writeup (`docs/writeup.md`, built by `scripts/build_writeup_space.py`) | HF static Space `doraking/precisionpatch` | private; renders |
 | Manifest + one-page description | `competition/submission.yaml`, `competition/SUBMISSION.md` | filled; keys and types match the template; `final_review: false` |
-| Submission branch | `precisionpatch` on the private copy: one commit on `competition@cd5d8f79` with the final tree | pushed to private only |
+| Submission branch | `precisionpatch-final` on the private copy: one commit on `competition@cd5d8f79` with the final tree; goes to the public fork as `precisionpatch` | pushed to private only; the older private branch `precisionpatch` holds a local path and must not be pushed publicly |
 | Reproduction | run `sub-repro-001`: manifest eval command from a clean export, 1x H200 | adapter 0.130 (5.9 min), base 0.000 (1.3 min), per task identical to `main-001` |
 
 Not done: any visibility change, push to the public fork `dorakingx/halo`, X post, trajectories (PP-PUB-01, PP-TRAJ-01).
